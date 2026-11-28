@@ -7,7 +7,7 @@ Editor and terminal themes for Claude Code, Ghostty, herdr, the Herdr desktop ap
 - **Geist**: Geist Dark and Geist Light, built from the colours of Vercel's [Geist terminal themes](https://vercel.com/geist/terminal).
 - **Islands**: Islands Dark and Islands Light, the colours of JetBrains' [Islands themes](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/islands) and the editor schemes they use, each moved only as far as 4.5:1 needs, with the editor set apart from the window around it.
 
-This is an unofficial project, not made or endorsed by the ayu project, John Sundell, Vercel, or JetBrains. Ayu's colours belong to ayu's authors, under the MIT licence; Brzz's starting colours to John Sundell's Xcode theme, also under the MIT licence; Geist's colours to Vercel's Geist design system; and Islands' starting colours to JetBrains' IntelliJ Platform, under the Apache 2.0 licence.
+This is an unofficial project, not made or endorsed by the ayu project, John Sundell, Vercel, or JetBrains. Ayu's starting colours belong to ayu's authors, under the MIT licence; Brzz's to John Sundell's Xcode theme, also under the MIT licence; Geist's colours to Vercel's Geist design system; and Islands' starting colours to JetBrains' IntelliJ Platform, under the Apache 2.0 licence.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ghostty-dark.webp">
@@ -68,7 +68,7 @@ herdr can't load a separate theme file, so paste the contents of `herdr/ayu.toml
 herdr server reload-config
 ```
 
-Ayu and Brzz have no light theme, so their snippets leave `auto_switch` off and herdr stays on their dark theme. Geist's and Islands' snippets turn on `auto_switch`, so herdr uses Geist Dark or Geist Light, or Islands Dark or Islands Light, to match the colour scheme your terminal reports. Ghostty reports dark only with a conditional theme, so a fixed `theme = Geist Dark` still reports light and herdr picks Geist Light. In Ghostty, use a conditional theme instead, such as `theme = light:Geist Light,dark:Geist Dark`, as the [Ghostty](#ghostty) section describes. To keep herdr on Geist Dark instead, pick a theme in herdr's settings, which turns `auto_switch` off and leaves Geist Dark. Each snippet sets every colour herdr themes, so it looks the same whichever base theme `theme.name` picks.
+Each snippet sets every colour herdr themes, so it looks the same whichever base theme `theme.name` picks. Ayu and Brzz have no light theme, so their snippets leave `auto_switch` off and herdr stays on their dark theme. Geist's and Islands' snippets turn on `auto_switch`, so herdr uses Geist Dark or Geist Light, or Islands Dark or Islands Light, to match the colour scheme your terminal reports. Ghostty reports dark only with a conditional theme, so a fixed `theme = Geist Dark` still reports light and herdr picks Geist Light. In Ghostty, use a conditional theme instead, such as `theme = light:Geist Light,dark:Geist Dark`, as the [Ghostty](#ghostty) section describes. To keep herdr on Geist Dark instead, pick a theme in herdr's settings, which turns `auto_switch` off and leaves Geist Dark.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/herdr-dark.webp">
