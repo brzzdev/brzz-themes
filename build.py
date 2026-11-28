@@ -134,7 +134,7 @@ CHROMIUM_COLOURS = {
     "omnibox_text": "ui.foreground",
     "tab_background_text": "ui.muted",
     "tab_text": "ui.foreground",
-    # Chromium draws the active tab in the toolbar colour, so it can't be the frame's.
+    # See docs/adr/0007-github-keeps-its-colours.md.
     "toolbar": "ui.element",
     "toolbar_button_icon": "ui.muted",
     "toolbar_text": "ui.foreground",
@@ -1736,15 +1736,12 @@ def with_defaults(palette: Palette) -> Palette:
         "find_active_text": palette["ansi"]["normal"][0],
         "line_number": palette["ui"]["quiet"],
     } | palette["ui"]
-    defaults = {
-        "accepted": {},
-        "chromium": False,
-        "minimum_contrast": DEFAULT_MINIMUM_CONTRAST,
-    }
+    defaults = {"accepted": {}, "minimum_contrast": DEFAULT_MINIMUM_CONTRAST}
     return (
         defaults
         | palette
         | {
+            "chromium": chromium,
             "claude_code": claude_code,
             "heading": heading,
             "syntax": syntax,

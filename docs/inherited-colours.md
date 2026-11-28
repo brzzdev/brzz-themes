@@ -19,7 +19,7 @@ Audited against the colour keys in Chromium's `browser_theme_pack.cc` and its ta
 | --- | --- |
 | **Derived**: unset, inactive tabs take the frame they sit on, measured at `#010409` | `background_tab`, `background_tab_inactive` |
 | **Derived**: unset, the incognito frame is the frame shifted by Chromium's incognito tint, and its tabs take it | `background_tab_incognito`, `background_tab_incognito_inactive`, `frame_incognito`, `frame_incognito_inactive` |
-| **Derived**: unset, tab text in an inactive window takes the active window's, and Chromium raises tab text to its contrast floor against the tab | `tab_background_text_inactive`, `tab_background_text_incognito`, `tab_background_text_incognito_inactive` |
+| **Derived**: unset, tab text in an inactive window starts from the active window's, blended 75% into the tab, and Chromium raises tab text to its 4.5:1 floor against the tab | `tab_background_text_inactive`, `tab_background_text_incognito`, `tab_background_text_incognito_inactive` |
 | **Derived**: unset, the window controls sit on the frame | `button_background` |
 | **Not targeted**: the New Tab page's section border, the only colour it feeds | `ntp_header` |
 | **Fixed**: Chromium derives them from the toolbar, and no theme key reaches them | the address bar's resting fill (`#2b3036`), the focus ring, menus, and settings pages |
