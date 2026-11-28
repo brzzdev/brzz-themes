@@ -157,7 +157,7 @@ Copy `zed/ayu.json`, `zed/brzz.json`, `zed/geist.json`, `zed/github.json`, and `
 
 ## Changing colours
 
-Every theme, and each palette card under `docs/`, is generated from `palettes/`. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, and its disclaimer; every other `.toml` is one theme's palette. Edit a palette, then regenerate:
+Every theme, and each palette card under `docs/`, is generated from `palettes/`. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, its disclaimer, and optionally a `[netnewswire]` table naming the `font` and `mono` stacks its article theme uses in place of the system font and JetBrains Mono; every other `.toml` is one theme's palette. Edit a palette, then regenerate:
 
 ```sh
 ./build.py

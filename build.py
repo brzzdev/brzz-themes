@@ -341,7 +341,7 @@ ZED_SYNTAX = {
     "variant": ("syntax.constant", None),
 }
 
-# Article text in the system font, SF Pro on Apple platforms; a family's [netnewswire] table overrides either.
+# A family's [netnewswire] table may override any of these.
 NETNEWSWIRE_FONTS = {
     "font": "-apple-system, system-ui, sans-serif",
     "mono": '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
@@ -937,8 +937,9 @@ def netnewswire_variables(palette: Palette) -> str:
 
 
 def netnewswire_stylesheet(family: Family) -> str:
-    fonts = NETNEWSWIRE_FONTS | family.get("netnewswire", {})
-    declarations = "".join(f"\t--{name}: {stack};\n" for name, stack in fonts.items())
+    declarations = "".join(
+        f"\t--{name}: {stack};\n" for name, stack in family["netnewswire"].items()
+    )
     default, *others = sorted(
         family["palettes"], key=lambda p: p["appearance"] != "dark"
     )
@@ -1636,9 +1637,11 @@ def write_json(path: Path, value: dict[str, Any]) -> None:
 
 def load_family(folder: Path) -> Family:
     family = tomllib.loads((folder / FAMILY_FILE).read_text())
-    if invalid := family.get("netnewswire", {}).keys() - NETNEWSWIRE_FONTS.keys():
+    fonts = family.get("netnewswire", {})
+    if invalid := fonts.keys() - NETNEWSWIRE_FONTS.keys():
         keys = ", ".join(f"netnewswire.{key}" for key in sorted(invalid))
         raise SystemExit(f"{family['name']}: invalid {keys}")
+    family["netnewswire"] = NETNEWSWIRE_FONTS | fonts
     family["palettes"] = [
         with_ports(with_tints(with_defaults(tomllib.loads(p.read_text()))), folder)
         for p in sorted(folder.glob("*.toml"))
