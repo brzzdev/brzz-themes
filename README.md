@@ -90,7 +90,7 @@ mkdir -p ~/.config/herdr-app/themes
 cp herdr-app/*.json ~/.config/herdr-app/themes/
 ```
 
-Then pick a dark theme, such as **ayu dark contrast** or **geist dark**, and a light one, **geist light** or **islands light**, in Settings → Look. Each layout keeps its own pair, so pick them in every layout you use. Herdr follows the system appearance between the two.
+Then pick a dark theme, such as **ayu dark contrast** or **geist dark**, and a light one, **geist light**, **github light**, or **islands light**, in Settings → Look. Each layout keeps its own pair, so pick them in every layout you use. Herdr follows the system appearance between the two.
 
 ### NetNewsWire
 

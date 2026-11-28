@@ -9,7 +9,7 @@ A set of themes that share a name and a source, such as Geist, whose themes are 
 _Avoid_: Theme, for the set
 
 **Port**:
-Another project's theme for one app that a palette takes in place of generating that app's theme, swapping only the colours its recolour table lists. Ayu Dark Contrast's Zed and VS Code themes are ports of ayu's own.
+Another project's theme for one app that a palette takes in place of generating that app's theme, changing only the colours its port tables list. Ayu Dark Contrast's Zed and VS Code themes are ports of ayu's own, and GitHub Dark's and GitHub Light's VS Code themes are ports of GitHub's own.
 
 **Selection**:
 The background behind the active text selection in an editor.
@@ -29,4 +29,7 @@ _Avoid_: Indent line
 A kind of source text that the palette gives its own colour, such as a comment, keyword or string.
 
 **Tint**:
-A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every syntax role keeps 4.5:1 on it.
+A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every syntax role keeps its palette's minimum contrast on it.
+
+**Minimum contrast**:
+The ratio every text colour must reach on the grounds it's drawn on, 4.5:1 unless a palette sets less. GitHub's palettes set 3:1, so its colours stay as GitHub has them.

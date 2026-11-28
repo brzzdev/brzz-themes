@@ -20,7 +20,7 @@ error_fill = "#da3633"
 find = "#504626"
 find_active = "#5f4105"
 find_active_border = "#9e6a03"
-# GitHub's ANSI black is a grey, unreadable on the active match, so terminals draw that match's text in the background colour.
+# The text on the active match: the background, since GitHub's ANSI black is a grey at 1.78:1 on it.
 find_active_text = "#010409"
 find_border = "#9e6a0366"
 find_terminal = "#f2cc6054"
@@ -89,6 +89,8 @@ variable = "#e6edf3"
 
 # VS Code takes GitHub's own Dark Default theme, its editor moved onto this palette's background, with the selection, find, and terminal colours above.
 [ports.vscode]
+# Token rules GitHub draws as chips. VS Code ignores a token rule's background, so their text takes the chip's colour.
+chips = ["markup.ignored"]
 file = "ports/vscode/dark-default.json"
 
 [ports.vscode.colors]
@@ -105,7 +107,3 @@ file = "ports/vscode/dark-default.json"
 
 [ports.vscode.recolour]
 "#0d1117" = "ui.background"
-
-# VS Code ignores a token rule's background, so a rule GitHub draws as a chip takes the chip's colour as its text.
-[ports.vscode.tokens]
-"markup.ignored" = "syntax.constant"

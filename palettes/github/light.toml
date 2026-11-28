@@ -2,15 +2,15 @@ name = "GitHub Light"
 appearance = "light"
 # GitHub's colours stay as they are, held only to 3:1, so the build stops where code would become unreadable.
 minimum_contrast = 3
-# VS Code's selection leaves comments at 2.996:1, a rounding hair under the floor.
-accepted = [
-    "status.hint on ui.selection",
-    "status.predictive on ui.selection",
-    "status.unreachable on ui.selection",
-    "syntax.comment on ui.selection",
-    "syntax.comment_emphasized on ui.selection",
-    "vscode comment, punctuation.definition.comment, string.comment on editor.selectionBackground",
-]
+
+# Shortfalls kept as GitHub has them, each with the lowest ratio it may fall to. VS Code's selection leaves comments at 2.996:1, a rounding hair under the floor.
+[accepted]
+"status.hint on ui.selection" = 2.996
+"status.predictive on ui.selection" = 2.996
+"status.unreachable on ui.selection" = 2.996
+"syntax.comment on ui.selection" = 2.996
+"syntax.comment_emphasized on ui.selection" = 2.996
+"vscode comment, punctuation.definition.comment, string.comment on editor.selectionBackground" = 2.996
 
 [ui]
 accent = "#0969da"
@@ -98,6 +98,8 @@ variable = "#1f2328"
 
 # VS Code takes GitHub's own Light Default theme, with the selection, find, and terminal colours above.
 [ports.vscode]
+# Token rules GitHub draws as chips. VS Code ignores a token rule's background, so their text takes the chip's colour.
+chips = ["carriage-return", "markup.ignored"]
 file = "ports/vscode/light-default.json"
 
 [ports.vscode.colors]
@@ -111,8 +113,3 @@ file = "ports/vscode/light-default.json"
 "terminal.findMatchBorder" = "ui.find_active_border"
 "terminal.findMatchHighlightBackground" = "ui.find_terminal"
 "terminal.findMatchHighlightBorder" = "ui.find_border"
-
-# VS Code ignores a token rule's background, so a rule GitHub draws as a chip takes the chip's colour as its text.
-[ports.vscode.tokens]
-"carriage-return" = "ansi.normal.1"
-"markup.ignored" = "syntax.constant"

@@ -58,12 +58,12 @@ MINIMUM_CONTRAST = 4.5
 SLACK_BADGE_TEXT = "#ffffff"
 # Each text colour reaches the minimum on the ground it's paired with.
 TEXT_PAIRS = [
-    ("ui.find_active_text", "ui.find_active_border"),
     ("status.hint", "ui.element"),
     ("status.hint", "ui.hover"),
     ("status.predictive", "ui.hover"),
     (SLACK_BADGE_TEXT, "ui.error_fill"),
     ("ui.accent", "ui.panel"),
+    ("ui.find_active_text", "ui.find_active_border"),
     ("ui.foreground", "tint.accent"),
     ("ui.line_number", "ui.background"),
     ("ui.quiet", "ui.background"),
@@ -705,14 +705,17 @@ def port_theme(palette: Palette, app: str) -> dict[str, Any]:
         theme["colors"] |= {
             key: palette_colour(palette, path) for key, path in colors.items()
         }
-    tokens = port.get("tokens", {})
+    chips = set(port.get("chips", []))
     for rule in theme.get("tokenColors", []):
-        scopes = rule["scope"] if isinstance(rule["scope"], list) else [rule["scope"]]
-        if path := next((tokens[s] for s in scopes if s in tokens), None):
-            rule["settings"] = rule["settings"] | {
-                "foreground": palette_colour(palette, path)
-            }
+        if chips.intersection(rule_scopes(rule)):
+            settings = rule["settings"]
+            rule["settings"] = settings | {"foreground": settings["background"]}
     return theme
+
+
+def rule_scopes(rule: dict[str, Any]) -> list[str]:
+    scope = rule["scope"]
+    return scope if isinstance(scope, list) else [scope]
 
 
 def recoloured(value: Json, palette: Palette, table: dict[str, str]) -> Json:
@@ -1470,16 +1473,16 @@ def contrast_failures(palette: Palette) -> list[str]:
     pairs += claude_code_contrast_pairs(palette)
     pairs += port_contrast_pairs(palette)
     pairs += herdr_app_contrast_pairs(palette)
-    accepted = set(palette["accepted"])
+    accepted = dict(palette["accepted"])
+    floor = palette["minimum_contrast"]
     failures = []
     for label, text, ground in pairs:
         ratio = contrast(text, ground)
-        if ratio >= palette["minimum_contrast"]:
+        if ratio >= floor:
             continue
-        if label in accepted:
-            accepted.remove(label)
+        if ratio >= accepted.pop(label, floor):
             continue
-        failures.append(f"{palette['name']}: {label} is {ratio:.2f}:1")
+        failures.append(f"{palette['name']}: {label} is {ratio:.3f}:1")
     failures += [
         f"{palette['name']}: accepted {label} no longer falls short"
         for label in sorted(accepted)
@@ -1507,7 +1510,7 @@ def port_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
             }
         else:
             texts |= {
-                scope_label(rule["scope"]): rule["settings"]["foreground"]
+                ", ".join(rule_scopes(rule)): rule["settings"]["foreground"]
                 for rule in theme["tokenColors"]
                 if "foreground" in rule["settings"]
             }
@@ -1530,10 +1533,6 @@ def port_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
             if key.startswith("terminal.ansi") and "black" not in key.lower()
         ]
     return pairs
-
-
-def scope_label(scope: str | list[str]) -> str:
-    return scope if isinstance(scope, str) else ", ".join(scope)
 
 
 def xml_text(root: ET.Element) -> str:
@@ -1654,7 +1653,7 @@ def with_defaults(palette: Palette) -> Palette:
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
     return (
-        {"accepted": [], "minimum_contrast": MINIMUM_CONTRAST}
+        {"accepted": {}, "minimum_contrast": MINIMUM_CONTRAST}
         | palette
         | {
             "claude_code": claude_code,

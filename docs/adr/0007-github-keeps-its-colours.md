@@ -11,9 +11,9 @@ Where a surface falls under 3:1, each was decided on its own:
 | Light's selection | VS Code's `#add6ff`; comments 2.996:1 | Kept, as an `accepted` shortfall |
 | Ghostty's selected search match, Dark | ANSI black `#484f58` on `#9e6a03`, 1.78:1 | `find_active_text`, which defaults to ANSI black, set to the background `#010409` (4.42:1) |
 | Claude Code's "remember" label, Light | Bright magenta `#a475f9` on the info tint, 2.81:1 | A `[claude_code]` override to GitHub's magenta `#8250df` (4.38:1) |
-| `markup.ignored`, `markup.untracked`, and Light's `^M` in VS Code | Text colours meant for a chip, whose `background` VS Code ignores; about 1.1:1 | `[ports.vscode.tokens]` gives each the chip's colour as its text |
+| `markup.ignored`, `markup.untracked`, and Light's `^M` in VS Code | Text colours meant for a chip, whose `background` VS Code ignores; about 1.1:1 | The port's `chips` list gives each the chip's colour as its text |
 
-An `accepted` entry names a gate's failure exactly as the build prints it, and the build fails on one that no longer falls short, so the list can't outlive the shortfall.
+An `accepted` entry names a gate's failure exactly as the build prints it, with the lowest ratio it may fall to, so an edit that makes it worse still fails, and the build fails on an entry that no longer falls short, so the list can't outlive the shortfall.
 
 Dark draws everything on `#010409`, GitHub's inset canvas, which its VS Code theme uses for the terminal, sidebar, and panels. The `#0d1117` editor canvas goes too, in every app and in VS Code's title, activity, and status bars, so Dark is one flat surface separated by GitHub's `#30363d` borders. Light keeps GitHub's white editor and `#f6f8fa` panel. Its terminals use white, since bright white falls to 2.85:1 on the panel and is 3.04:1 on white.
 
