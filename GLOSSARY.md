@@ -31,5 +31,8 @@ A kind of source text that the palette gives its own colour, such as a comment, 
 **Tint**:
 A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every syntax role keeps its palette's minimum contrast on it.
 
+**Chip**:
+A token rule a source theme draws as text on its own background. VS Code ignores a token rule's background, so a port lists its chips and their text takes the chip's colour.
+
 **Minimum contrast**:
 The ratio every text colour must reach on the grounds it's drawn on, 4.5:1 unless a palette sets less. GitHub's palettes set 3:1, so its colours stay as GitHub has them.

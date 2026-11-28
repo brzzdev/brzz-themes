@@ -19,7 +19,7 @@ background = "#ffffff"
 border = "#d0d7de"
 border_strong = "#afb8c1"
 border_variant = "#d8dee4"
-cursor = "#1f2328"
+cursor = "#0969da"
 element = "#eaeef2"
 error_fill = "#cf222e"
 # GitHub's other-match fill as it is, and its active-match `#bf8700` at 39%, the most at which code keeps 3:1, outlined in that colour.

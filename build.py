@@ -54,7 +54,7 @@ CARD_ROLE_BASELINE = 13
 CARD_ROW_HEIGHT = 44
 CARD_SWATCH = 32
 
-MINIMUM_CONTRAST = 4.5
+DEFAULT_MINIMUM_CONTRAST = 4.5
 SLACK_BADGE_TEXT = "#ffffff"
 # Each text colour reaches the minimum on the ground it's paired with.
 TEXT_PAIRS = [
@@ -1473,20 +1473,22 @@ def contrast_failures(palette: Palette) -> list[str]:
     pairs += claude_code_contrast_pairs(palette)
     pairs += port_contrast_pairs(palette)
     pairs += herdr_app_contrast_pairs(palette)
-    accepted = dict(palette["accepted"])
+    accepted = palette["accepted"]
     floor = palette["minimum_contrast"]
+    still_short = set()
     failures = []
     for label, text, ground in pairs:
         ratio = contrast(text, ground)
         if ratio >= floor:
             continue
-        if ratio >= accepted.pop(label, floor):
+        if ratio >= accepted.get(label, floor):
+            still_short.add(label)
             continue
         failures.append(f"{palette['name']}: {label} is {ratio:.3f}:1")
-    failures += [
-        f"{palette['name']}: accepted {label} no longer falls short"
-        for label in sorted(accepted)
-    ]
+    labels = {label for label, _, _ in pairs}
+    for label in sorted(accepted.keys() - still_short):
+        reason = "no longer falls short" if label in labels else "matches no pair"
+        failures.append(f"{palette['name']}: accepted {label} {reason}")
     return failures
 
 
@@ -1653,7 +1655,7 @@ def with_defaults(palette: Palette) -> Palette:
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
     return (
-        {"accepted": {}, "minimum_contrast": MINIMUM_CONTRAST}
+        {"accepted": {}, "minimum_contrast": DEFAULT_MINIMUM_CONTRAST}
         | palette
         | {
             "claude_code": claude_code,

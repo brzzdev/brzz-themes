@@ -98,8 +98,8 @@
         "panel.indent_guide_hover": "#383c41",
         "players": [
           {
-            "background": "#e6edf3",
-            "cursor": "#e6edf3",
+            "background": "#2f81f7",
+            "cursor": "#2f81f7",
             "selection": "#264f78ec"
           },
           {
@@ -448,8 +448,8 @@
         "panel.indent_guide_hover": "#c9cacc",
         "players": [
           {
-            "background": "#1f2328",
-            "cursor": "#1f2328",
+            "background": "#0969da",
+            "cursor": "#0969da",
             "selection": "#add6ff"
           },
           {
