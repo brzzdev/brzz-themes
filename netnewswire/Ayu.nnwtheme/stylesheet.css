@@ -1,4 +1,9 @@
 :root {
+	--font: -apple-system, system-ui, sans-serif;
+	--mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
 	color-scheme: dark;
 	--accent: #e6b450;
 	--background: #0a0a0a;
@@ -14,10 +19,6 @@
 	--selection: #142a47;
 }
 
-:root {
-	--mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-
 body {
 	margin-left: auto;
 	margin-right: auto;
@@ -25,7 +26,7 @@ body {
 	word-wrap: break-word;
 	background: var(--background);
 	color: var(--foreground);
-	font-family: "Geist", -apple-system, system-ui, sans-serif;
+	font-family: var(--font);
 }
 
 ::selection {
