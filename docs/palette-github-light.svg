@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="888" height="620" viewBox="0 0 888 620" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px">
+  <title>GitHub Light palette</title>
+  <rect width="100%" height="100%" rx="12" fill="#ffffff" />
+  <text x="24" y="44" fill="#656d76">UI</text>
+  <rect x="24" y="68" width="32" height="32" rx="6" fill="#ffffff" stroke="#d0d7de" />
+  <text x="66" y="81" fill="#1f2328">background</text>
+  <text x="66" y="97" fill="#656d76">#ffffff</text>
+  <rect x="234" y="68" width="32" height="32" rx="6" fill="#1f2328" stroke="#d0d7de" />
+  <text x="276" y="81" fill="#1f2328">foreground</text>
+  <text x="276" y="97" fill="#656d76">#1f2328</text>
+  <rect x="444" y="68" width="32" height="32" rx="6" fill="#0969da" stroke="#d0d7de" />
+  <text x="486" y="81" fill="#1f2328">accent</text>
+  <text x="486" y="97" fill="#656d76">#0969da</text>
+  <text x="24" y="132" fill="#656d76">Syntax</text>
+  <rect x="24" y="156" width="32" height="32" rx="6" fill="#0550ae" stroke="#d0d7de" />
+  <text x="66" y="169" fill="#1f2328">attribute</text>
+  <text x="66" y="185" fill="#656d76">#0550ae</text>
+  <rect x="234" y="156" width="32" height="32" rx="6" fill="#6e7781" stroke="#d0d7de" />
+  <text x="276" y="169" fill="#1f2328">comment</text>
+  <text x="276" y="185" fill="#656d76">#6e7781</text>
+  <rect x="444" y="156" width="32" height="32" rx="6" fill="#6e7781" stroke="#d0d7de" />
+  <text x="486" y="169" fill="#1f2328">comment_emphasized</text>
+  <text x="486" y="185" fill="#656d76">#6e7781</text>
+  <rect x="654" y="156" width="32" height="32" rx="6" fill="#0550ae" stroke="#d0d7de" />
+  <text x="696" y="169" fill="#1f2328">constant</text>
+  <text x="696" y="185" fill="#656d76">#0550ae</text>
+  <rect x="24" y="200" width="32" height="32" rx="6" fill="#8250df" stroke="#d0d7de" />
+  <text x="66" y="213" fill="#1f2328">function</text>
+  <text x="66" y="229" fill="#656d76">#8250df</text>
+  <rect x="234" y="200" width="32" height="32" rx="6" fill="#0550ae" stroke="#d0d7de" />
+  <text x="276" y="213" fill="#1f2328">function_system</text>
+  <text x="276" y="229" fill="#656d76">#0550ae</text>
+  <rect x="444" y="200" width="32" height="32" rx="6" fill="#cf222e" stroke="#d0d7de" />
+  <text x="486" y="213" fill="#1f2328">keyword</text>
+  <text x="486" y="229" fill="#656d76">#cf222e</text>
+  <rect x="654" y="200" width="32" height="32" rx="6" fill="#0a3069" stroke="#d0d7de" />
+  <text x="696" y="213" fill="#1f2328">link</text>
+  <text x="696" y="229" fill="#656d76">#0a3069</text>
+  <rect x="24" y="244" width="32" height="32" rx="6" fill="#0550ae" stroke="#d0d7de" />
+  <text x="66" y="257" fill="#1f2328">literal</text>
+  <text x="66" y="273" fill="#656d76">#0550ae</text>
+  <rect x="234" y="244" width="32" height="32" rx="6" fill="#953800" stroke="#d0d7de" />
+  <text x="276" y="257" fill="#1f2328">namespace</text>
+  <text x="276" y="273" fill="#656d76">#953800</text>
+  <rect x="444" y="244" width="32" height="32" rx="6" fill="#0550ae" stroke="#d0d7de" />
+  <text x="486" y="257" fill="#1f2328">number</text>
+  <text x="486" y="273" fill="#656d76">#0550ae</text>
+  <rect x="654" y="244" width="32" height="32" rx="6" fill="#1f2328" stroke="#d0d7de" />
+  <text x="696" y="257" fill="#1f2328">plain</text>
+  <text x="696" y="273" fill="#656d76">#1f2328</text>
+  <rect x="24" y="288" width="32" height="32" rx="6" fill="#1f2328" stroke="#d0d7de" />
+  <text x="66" y="301" fill="#1f2328">punctuation</text>
+  <text x="66" y="317" fill="#656d76">#1f2328</text>
+  <rect x="234" y="288" width="32" height="32" rx="6" fill="#0a3069" stroke="#d0d7de" />
+  <text x="276" y="301" fill="#1f2328">regex</text>
+  <text x="276" y="317" fill="#656d76">#0a3069</text>
+  <rect x="444" y="288" width="32" height="32" rx="6" fill="#0a3069" stroke="#d0d7de" />
+  <text x="486" y="301" fill="#1f2328">string</text>
+  <text x="486" y="317" fill="#656d76">#0a3069</text>
+  <rect x="654" y="288" width="32" height="32" rx="6" fill="#116329" stroke="#d0d7de" />
+  <text x="696" y="301" fill="#1f2328">tag</text>
+  <text x="696" y="317" fill="#656d76">#116329</text>
+  <rect x="24" y="332" width="32" height="32" rx="6" fill="#953800" stroke="#d0d7de" />
+  <text x="66" y="345" fill="#1f2328">type</text>
+  <text x="66" y="361" fill="#656d76">#953800</text>
+  <rect x="234" y="332" width="32" height="32" rx="6" fill="#953800" stroke="#d0d7de" />
+  <text x="276" y="345" fill="#1f2328">type_parameter</text>
+  <text x="276" y="361" fill="#656d76">#953800</text>
+  <rect x="444" y="332" width="32" height="32" rx="6" fill="#0550ae" stroke="#d0d7de" />
+  <text x="486" y="345" fill="#1f2328">type_system</text>
+  <text x="486" y="361" fill="#656d76">#0550ae</text>
+  <rect x="654" y="332" width="32" height="32" rx="6" fill="#1f2328" stroke="#d0d7de" />
+  <text x="696" y="345" fill="#1f2328">variable</text>
+  <text x="696" y="361" fill="#656d76">#1f2328</text>
+  <text x="24" y="396" fill="#656d76">ANSI</text>
+  <rect x="24" y="420" width="32" height="32" rx="6" fill="#24292f" stroke="#d0d7de" />
+  <text x="66" y="433" fill="#1f2328">black</text>
+  <text x="66" y="449" fill="#656d76">#24292f</text>
+  <rect x="234" y="420" width="32" height="32" rx="6" fill="#cf222e" stroke="#d0d7de" />
+  <text x="276" y="433" fill="#1f2328">red</text>
+  <text x="276" y="449" fill="#656d76">#cf222e</text>
+  <rect x="444" y="420" width="32" height="32" rx="6" fill="#116329" stroke="#d0d7de" />
+  <text x="486" y="433" fill="#1f2328">green</text>
+  <text x="486" y="449" fill="#656d76">#116329</text>
+  <rect x="654" y="420" width="32" height="32" rx="6" fill="#4d2d00" stroke="#d0d7de" />
+  <text x="696" y="433" fill="#1f2328">yellow</text>
+  <text x="696" y="449" fill="#656d76">#4d2d00</text>
+  <rect x="24" y="464" width="32" height="32" rx="6" fill="#0969da" stroke="#d0d7de" />
+  <text x="66" y="477" fill="#1f2328">blue</text>
+  <text x="66" y="493" fill="#656d76">#0969da</text>
+  <rect x="234" y="464" width="32" height="32" rx="6" fill="#8250df" stroke="#d0d7de" />
+  <text x="276" y="477" fill="#1f2328">magenta</text>
+  <text x="276" y="493" fill="#656d76">#8250df</text>
+  <rect x="444" y="464" width="32" height="32" rx="6" fill="#1b7c83" stroke="#d0d7de" />
+  <text x="486" y="477" fill="#1f2328">cyan</text>
+  <text x="486" y="493" fill="#656d76">#1b7c83</text>
+  <rect x="654" y="464" width="32" height="32" rx="6" fill="#6e7781" stroke="#d0d7de" />
+  <text x="696" y="477" fill="#1f2328">white</text>
+  <text x="696" y="493" fill="#656d76">#6e7781</text>
+  <rect x="24" y="508" width="32" height="32" rx="6" fill="#57606a" stroke="#d0d7de" />
+  <text x="66" y="521" fill="#1f2328">bright black</text>
+  <text x="66" y="537" fill="#656d76">#57606a</text>
+  <rect x="234" y="508" width="32" height="32" rx="6" fill="#a40e26" stroke="#d0d7de" />
+  <text x="276" y="521" fill="#1f2328">bright red</text>
+  <text x="276" y="537" fill="#656d76">#a40e26</text>
+  <rect x="444" y="508" width="32" height="32" rx="6" fill="#1a7f37" stroke="#d0d7de" />
+  <text x="486" y="521" fill="#1f2328">bright green</text>
+  <text x="486" y="537" fill="#656d76">#1a7f37</text>
+  <rect x="654" y="508" width="32" height="32" rx="6" fill="#633c01" stroke="#d0d7de" />
+  <text x="696" y="521" fill="#1f2328">bright yellow</text>
+  <text x="696" y="537" fill="#656d76">#633c01</text>
+  <rect x="24" y="552" width="32" height="32" rx="6" fill="#218bff" stroke="#d0d7de" />
+  <text x="66" y="565" fill="#1f2328">bright blue</text>
+  <text x="66" y="581" fill="#656d76">#218bff</text>
+  <rect x="234" y="552" width="32" height="32" rx="6" fill="#a475f9" stroke="#d0d7de" />
+  <text x="276" y="565" fill="#1f2328">bright magenta</text>
+  <text x="276" y="581" fill="#656d76">#a475f9</text>
+  <rect x="444" y="552" width="32" height="32" rx="6" fill="#3192aa" stroke="#d0d7de" />
+  <text x="486" y="565" fill="#1f2328">bright cyan</text>
+  <text x="486" y="581" fill="#656d76">#3192aa</text>
+  <rect x="654" y="552" width="32" height="32" rx="6" fill="#8c959f" stroke="#d0d7de" />
+  <text x="696" y="565" fill="#1f2328">bright white</text>
+  <text x="696" y="581" fill="#656d76">#8c959f</text>
+</svg>

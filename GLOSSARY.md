@@ -1,6 +1,6 @@
 # Brzz Themes
 
-Editor and terminal themes in four families, Ayu (Ayu Dark Contrast), Brzz (Brzz Dark), Geist (Geist Dark and Geist Light), and Islands (Islands Dark and Islands Light), all generated from one palette per theme, except where a theme takes a port.
+Editor and terminal themes in five families, Ayu (Ayu Dark Contrast), Brzz (Brzz Dark), Geist (Geist Dark and Geist Light), GitHub (GitHub Dark and GitHub Light), and Islands (Islands Dark and Islands Light), all generated from one palette per theme, except where a theme takes a port.
 
 ## Language
 
@@ -9,7 +9,7 @@ A set of themes that share a name and a source, such as Geist, whose themes are 
 _Avoid_: Theme, for the set
 
 **Port**:
-Another project's theme for one app that a palette takes in place of generating that app's theme, swapping only the colours its recolour table lists. Ayu Dark Contrast's Zed and VS Code themes are ports of ayu's own.
+Another project's theme for one app that a palette takes in place of generating that app's theme, changing only the colours its port tables list. Ayu Dark Contrast's Zed and VS Code themes are ports of ayu's own, and GitHub Dark's and GitHub Light's VS Code themes are ports of GitHub's own.
 
 **Selection**:
 The background behind the active text selection in an editor.
@@ -29,4 +29,13 @@ _Avoid_: Indent line
 A kind of source text that the palette gives its own colour, such as a comment, keyword or string.
 
 **Tint**:
-A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every syntax role keeps 4.5:1 on it.
+A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every syntax role keeps its palette's minimum contrast on it.
+
+**Chip**:
+A token rule a source theme draws as text on its own background, whose text is unreadable without it. VS Code ignores a token rule's background, so a port lists its chips and their text takes the chip's colour.
+
+**Accepted shortfall**:
+A pair under its palette's minimum contrast that the palette keeps on purpose, listed in its `[accepted]` table with the lowest ratio it may fall to.
+
+**Minimum contrast**:
+The ratio every text colour must reach on the grounds it's drawn on, 4.5:1 unless a palette sets less. GitHub's palettes set 3:1, so its colours stay as GitHub has them.
