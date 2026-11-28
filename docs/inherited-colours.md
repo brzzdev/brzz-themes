@@ -18,11 +18,12 @@ Audited against the colour keys in Chromium's `browser_theme_pack.cc`, `theme_se
 | Reason | Keys |
 | --- | --- |
 | **Derived**: unset, inactive tabs take the frame they sit on, measured at `#010409` | `background_tab`, `background_tab_inactive` |
-| **Derived**: unset, tab text in an inactive window starts from the active window's, blended 75% into the tab, and Chromium raises tab text to its 4.5:1 floor against the tab | `tab_background_text_inactive` |
+| **Derived**: unset, tab text in an inactive window starts from the active window's, at 75% over the tab, and Chromium raises tab text to its 4.5:1 floor against the tab | `tab_background_text_inactive` |
 | **Derived**: unset, the window controls sit on the frame | `button_background` |
 | **No reader**: Incognito windows drop the theme for Chromium's own dark colours | `background_tab_incognito`, `background_tab_incognito_inactive`, `frame_incognito`, `frame_incognito_inactive`, `tab_background_text_incognito`, `tab_background_text_incognito_inactive` |
 | **Not targeted**: the New Tab page's section border, the only colour it feeds | `ntp_header` |
-| **Fixed**: Chromium derives them from the toolbar, and no theme key reaches them | the address bar's resting fill (`#2b3036`), the focus ring, menus, and settings pages |
+| **Fixed**: Chromium derives it from the toolbar, and no theme key reaches it | the address bar's resting fill (`#2b3036`) |
+| **Fixed**: Chromium's own palette, in the scheme its Settings → Appearance → Mode picks, and no theme key reaches them | the focus ring, menus, and settings pages |
 
 ## Claude Code
 
