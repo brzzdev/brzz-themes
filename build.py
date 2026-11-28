@@ -1727,6 +1727,9 @@ def with_defaults(palette: Palette) -> Palette:
         for token in claude_code
         if token not in CLAUDE_CODE_COLOURS
     ]
+    chromium = palette.get("chromium", False)
+    if not isinstance(chromium, bool):
+        invalid.append(f"chromium = {chromium!r}")
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
     ui = {
