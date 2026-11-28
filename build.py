@@ -341,6 +341,11 @@ ZED_SYNTAX = {
     "variant": ("syntax.constant", None),
 }
 
+# Article text in the system font, SF Pro on Apple platforms; a family's [netnewswire] table overrides either.
+NETNEWSWIRE_FONTS = {
+    "font": "-apple-system, system-ui, sans-serif",
+    "mono": '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
+}
 NETNEWSWIRE_VARIABLES = {
     "accent": "ui.accent",
     "background": "ui.background",
@@ -931,9 +936,13 @@ def netnewswire_variables(palette: Palette) -> str:
     return f":root {{\n{body}}}\n"
 
 
-def netnewswire_stylesheet(palettes: list[Palette]) -> str:
-    default, *others = sorted(palettes, key=lambda p: p["appearance"] != "dark")
-    blocks = [netnewswire_variables(default)]
+def netnewswire_stylesheet(family: Family) -> str:
+    fonts = NETNEWSWIRE_FONTS | family.get("netnewswire", {})
+    declarations = "".join(f"\t--{name}: {stack};\n" for name, stack in fonts.items())
+    default, *others = sorted(
+        family["palettes"], key=lambda p: p["appearance"] != "dark"
+    )
+    blocks = [f":root {{\n{declarations}}}\n", netnewswire_variables(default)]
     blocks += [
         f"@media (prefers-color-scheme: {p['appearance']}) {{\n"
         + textwrap.indent(netnewswire_variables(p), "\t")
@@ -1627,6 +1636,9 @@ def write_json(path: Path, value: dict[str, Any]) -> None:
 
 def load_family(folder: Path) -> Family:
     family = tomllib.loads((folder / FAMILY_FILE).read_text())
+    if invalid := family.get("netnewswire", {}).keys() - NETNEWSWIRE_FONTS.keys():
+        keys = ", ".join(f"netnewswire.{key}" for key in sorted(invalid))
+        raise SystemExit(f"{family['name']}: invalid {keys}")
     family["palettes"] = [
         with_ports(with_tints(with_defaults(tomllib.loads(p.read_text()))), folder)
         for p in sorted(folder.glob("*.toml"))
@@ -1712,7 +1724,7 @@ def write_family(family: Family) -> None:
     write(ROOT / "herdr" / f"{stem}.toml", herdr(palettes))
     bundle = ROOT / "netnewswire" / f"{family['name']}.nnwtheme"
     write(bundle / "Info.plist", netnewswire_info(family))
-    write(bundle / "stylesheet.css", netnewswire_stylesheet(palettes))
+    write(bundle / "stylesheet.css", netnewswire_stylesheet(family))
     write_json(ROOT / "zed" / f"{stem}.json", zed_family(family))
     for palette in palettes:
         name = slug(palette["name"])

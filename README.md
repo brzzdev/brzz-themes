@@ -94,7 +94,7 @@ Then pick a dark theme, such as **ayu dark contrast** or **geist dark**, and a l
 
 ### NetNewsWire
 
-With NetNewsWire running, open `netnewswire/Ayu.nnwtheme`, `netnewswire/Brzz.nnwtheme`, `netnewswire/Geist.nnwtheme`, `netnewswire/GitHub.nnwtheme`, or `netnewswire/Islands.nnwtheme` and accept the install prompt. Opening it while NetNewsWire is closed only launches the app, so open it again. Then pick **Ayu**, **Brzz**, **Geist**, **GitHub**, or **Islands** in NetNewsWire → Settings → General → Article Theme. Ayu's and Brzz's article views stay dark; Geist's, GitHub's, and Islands' follow the system appearance between their dark and light themes.
+With NetNewsWire running, open `netnewswire/Ayu.nnwtheme`, `netnewswire/Brzz.nnwtheme`, `netnewswire/Geist.nnwtheme`, `netnewswire/GitHub.nnwtheme`, or `netnewswire/Islands.nnwtheme` and accept the install prompt. Opening it while NetNewsWire is closed only launches the app, so open it again. Then pick **Ayu**, **Brzz**, **Geist**, **GitHub**, or **Islands** in NetNewsWire → Settings → General → Article Theme. Ayu's and Brzz's article views stay dark; Geist's, GitHub's, and Islands' follow the system appearance between their dark and light themes. Articles use the system font, SF Pro, with code in JetBrains Mono where it's installed and SF Mono where it isn't; Geist's use Geist and Geist Mono.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/netnewswire-dark.webp">
