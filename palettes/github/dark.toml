@@ -2,6 +2,7 @@ name = "GitHub Dark"
 appearance = "dark"
 # GitHub's colours as they are: see docs/adr/0007-github-keeps-its-colours.md.
 minimum_contrast = 3
+chromium = true
 # The alpha of GitHub's own diff line fills.
 tint_alpha = "26"
 
