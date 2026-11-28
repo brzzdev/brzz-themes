@@ -1513,7 +1513,7 @@ def port_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
             texts |= {
                 ", ".join(rule_scopes(rule)): rule["settings"]["foreground"]
                 for rule in theme["tokenColors"]
-                if "foreground" in rule["settings"]
+                if rule_scopes(rule) and "foreground" in rule["settings"]
             }
             texts |= {
                 f"semantic {name}": style
