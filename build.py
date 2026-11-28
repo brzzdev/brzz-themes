@@ -713,7 +713,7 @@ def port_theme(palette: Palette, app: str) -> dict[str, Any]:
 
 
 def rule_scopes(rule: dict[str, Any]) -> list[str]:
-    scope = rule["scope"]
+    scope = rule.get("scope", [])
     return scope if isinstance(scope, list) else [scope]
 
 
