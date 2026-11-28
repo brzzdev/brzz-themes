@@ -32,7 +32,7 @@
         "deleted": "#f85149",
         "deleted.background": "#260f13",
         "deleted.border": "#f85149",
-        "drop_target.background": "#264f78ec",
+        "drop_target.background": "#458dd680",
         "drop_target.border": "#e6edf3",
         "editor.active_line.background": "#0c1015",
         "editor.active_line_number": "#e6edf3",
@@ -100,42 +100,42 @@
           {
             "background": "#2f81f7",
             "cursor": "#2f81f7",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#79c0ff",
             "cursor": "#79c0ff",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#56d364",
             "cursor": "#56d364",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#e3b341",
             "cursor": "#e3b341",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#ffa198",
             "cursor": "#ffa198",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#ff9bce",
             "cursor": "#ff9bce",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#79c0ff",
             "cursor": "#79c0ff",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           },
           {
             "background": "#d2a8ff",
             "cursor": "#d2a8ff",
-            "selection": "#264f78ec"
+            "selection": "#458dd680"
           }
         ],
         "predictive": "#8b949e",
@@ -149,7 +149,7 @@
         "scrollbar.thumb.hover_background": "#7d859080",
         "scrollbar.track.background": "#00000000",
         "scrollbar.track.border": "#00000000",
-        "search.active_match_background": "#5f4105",
+        "search.active_match_background": "#473206",
         "search.match_background": "#504626",
         "status_bar.background": "#010409",
         "success": "#3fb950",
@@ -382,7 +382,7 @@
         "deleted": "#cf222e",
         "deleted.background": "#fae8ea",
         "deleted.border": "#cf222e",
-        "drop_target.background": "#add6ff",
+        "drop_target.background": "#5cadff80",
         "drop_target.border": "#1f2328",
         "editor.active_line.background": "#f4f6f8",
         "editor.active_line_number": "#1f2328",
@@ -450,42 +450,42 @@
           {
             "background": "#0969da",
             "cursor": "#0969da",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#0969da",
             "cursor": "#0969da",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#1a7f37",
             "cursor": "#1a7f37",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#9a6700",
             "cursor": "#9a6700",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#cf222e",
             "cursor": "#cf222e",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#bf3989",
             "cursor": "#bf3989",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#0969da",
             "cursor": "#0969da",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           },
           {
             "background": "#8250df",
             "cursor": "#8250df",
-            "selection": "#add6ff"
+            "selection": "#5cadff80"
           }
         ],
         "predictive": "#6e7781",
@@ -499,7 +499,7 @@
         "scrollbar.thumb.hover_background": "#656d7680",
         "scrollbar.track.background": "#00000000",
         "scrollbar.track.border": "#00000000",
-        "search.active_match_background": "#e6d09b",
+        "search.active_match_background": "#efe2c1",
         "search.match_background": "#fcf0be",
         "status_bar.background": "#f6f8fa",
         "success": "#1a7f37",

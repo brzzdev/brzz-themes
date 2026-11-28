@@ -118,7 +118,7 @@
     "editorIndentGuide.activeBackground": "#1f23283d",
     "editorWhitespace.foreground": "#afb8c1",
     "editorCursor.foreground": "#0969da",
-    "editor.findMatchBackground": "#e6d09b",
+    "editor.findMatchBackground": "#efe2c1",
     "editor.findMatchHighlightBackground": "#fcf0be",
     "editor.linkedEditingBackground": "#0969da12",
     "editor.selectionHighlightBackground": "#4ac26b40",
@@ -242,7 +242,7 @@
     "editor.findMatchHighlightBorder": "#bf870066",
     "editor.selectionBackground": "#add6ff",
     "terminal.background": "#ffffff",
-    "terminal.findMatchBackground": "#bf870064",
+    "terminal.findMatchBackground": "#bf87003e",
     "terminal.findMatchBorder": "#bf8700",
     "terminal.findMatchHighlightBackground": "#fae17d80",
     "terminal.findMatchHighlightBorder": "#bf870066"

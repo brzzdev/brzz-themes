@@ -16,15 +16,15 @@ border_variant = "#21262d"
 cursor = "#2f81f7"
 element = "#161b22"
 error_fill = "#da3633"
-# GitHub's find fills `#f2cc60` and `#9e6a03` at the most alpha at which code keeps 3:1, outlined in GitHub's active-match colour.
+# GitHub's find fills `#f2cc60` and `#9e6a03`, outlined in GitHub's active-match colour. The other matches take the most alpha at which code keeps 3:1, and the active match the most at which code keeps 3:1 under Zed's half-alpha selection.
 find = "#504626"
-find_active = "#5f4105"
+find_active = "#473206"
 find_active_border = "#9e6a03"
 # The text on the active match: the background, since GitHub's ANSI black is a grey at 1.78:1 on it.
 find_active_text = "#010409"
 find_border = "#9e6a0366"
 find_terminal = "#f2cc6054"
-find_terminal_active = "#9e6a0399"
+find_terminal_active = "#9e6a0372"
 foreground = "#e6edf3"
 # GitHub's word highlight, `#6e7681` at 50%.
 highlight = "#383d45"
@@ -38,7 +38,8 @@ panel = "#010409"
 quiet = "#6e7681"
 # VS Code's `#264f78`, which GitHub's theme falls back to, at 93%, the most at which code keeps 3:1.
 selection = "#234970"
-selection_overlay = "#264f78ec"
+# Translucent, compositing to `selection` over the background.
+selection_overlay = "#458dd680"
 accents = ["#79c0ff", "#56d364", "#e3b341", "#ffa198", "#ff9bce", "#d2a8ff"]
 
 [status]

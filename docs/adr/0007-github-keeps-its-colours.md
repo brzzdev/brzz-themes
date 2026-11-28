@@ -6,9 +6,10 @@ Where a surface falls under 3:1, each was decided on its own:
 
 | Surface | GitHub's own | Decided |
 | --- | --- | --- |
-| Find matches, every app | `#9e6a03` and `#f2cc6080`, `#bf8700` and `#fae17d80`; comments 1.45 to 1.77:1 | The same colours at the most alpha at which code keeps 3:1, capped at GitHub's own, outlined in the active-match colour as in ADR 0002 |
+| Find matches, every app | `#9e6a03` and `#f2cc6080`, `#bf8700` and `#fae17d80`; comments 1.45 to 1.77:1 | The same colours at the most alpha at which code keeps 3:1, capped at GitHub's own, outlined in the active-match colour as in ADR 0002. The active match keeps 3:1 under Zed's half-alpha selection too (ADR 0002), which leaves Dark's active fill dimmer than the others, so its border sets it apart |
 | Dark's selection | None set, so VS Code's `#264f78`; comments 2.76:1 | `#264f78` at 93%, `#234970` |
 | Light's selection | VS Code's `#add6ff`; comments 2.996:1 | Kept, as an `accepted` shortfall |
+| Zed's selection overlay | Near-opaque, to match `selection`, which hid a pane under a dragged tab | Translucent at 50%, compositing to `selection` over the background like the other families' |
 | Ghostty's selected search match, Dark | ANSI black `#484f58` on `#9e6a03`, 1.78:1 | `find_active_text`, which defaults to ANSI black, set to the background `#010409` (4.42:1) |
 | Claude Code's "remember" label, Light | Bright magenta `#a475f9` on the info tint, 2.81:1 | A `[claude_code]` override to GitHub's magenta `#8250df` (4.38:1) |
 | `markup.ignored`, `markup.untracked`, and Light's `^M` in VS Code | Text colours meant for a chip, whose `background` VS Code ignores; about 1.1:1 | The port's `chips` list gives each the chip's colour as its text |
