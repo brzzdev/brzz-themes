@@ -123,6 +123,35 @@ type Palette = dict[str, Any]
 type Family = dict[str, Any]
 type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
 
+CHROMIUM_COLOURS = {
+    "bookmark_text": "ui.foreground",
+    "frame": "ui.background",
+    "frame_inactive": "ui.background",
+    "ntp_background": "ui.background",
+    "ntp_link": "ui.accent_strong",
+    "ntp_text": "ui.foreground",
+    "omnibox_background": "ui.background",
+    "omnibox_text": "ui.foreground",
+    "tab_background_text": "ui.muted",
+    "tab_text": "ui.foreground",
+    # See docs/adr/0007-github-keeps-its-colours.md.
+    "toolbar": "ui.element",
+    "toolbar_button_icon": "ui.muted",
+    "toolbar_text": "ui.foreground",
+}
+# Chromium text colours and the ground Chromium draws each on, by its theme keys.
+CHROMIUM_TEXT_PAIRS = [
+    ("bookmark_text", "toolbar"),
+    ("ntp_link", "ntp_background"),
+    ("ntp_text", "ntp_background"),
+    ("omnibox_text", "omnibox_background"),
+    ("tab_background_text", "frame"),
+    ("tab_text", "toolbar"),
+    ("toolbar_button_icon", "toolbar"),
+    ("toolbar_text", "toolbar"),
+]
+CHROMIUM_MANIFEST_VERSION = 3
+
 CLAUDE_CODE_COLOURS = {
     "autoAccept": "ansi.normal.5",
     "autoAcceptShimmer": "ansi.bright.5",
@@ -798,6 +827,36 @@ def herdr(palettes: list[Palette]) -> str:
     has_both_appearances = {p["appearance"] for p in palettes} == HERDR_TABLES.keys()
     auto_switch = "true" if has_both_appearances else "false"
     return f"[theme]\nauto_switch = {auto_switch}\n\n" + "\n".join(tables)
+
+
+def chromium_colours(palette: Palette) -> dict[str, str]:
+    return {
+        key: palette_colour(palette, path) for key, path in CHROMIUM_COLOURS.items()
+    }
+
+
+def chromium_manifest(palette: Palette, disclaimer: str) -> dict[str, Any]:
+    colours = {
+        key: [int(colour[i : i + 2], 16) for i in (1, 3, 5)]
+        for key, colour in chromium_colours(palette).items()
+    }
+    return {
+        "manifest_version": CHROMIUM_MANIFEST_VERSION,
+        "name": palette["name"],
+        "version": "1.0",
+        "description": disclaimer,
+        "theme": {"colors": colours},
+    }
+
+
+def chromium_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
+    if not palette["chromium"]:
+        return []
+    colours = chromium_colours(palette)
+    return [
+        (f"Chromium's {text} on {ground}", colours[text], colours[ground])
+        for text, ground in CHROMIUM_TEXT_PAIRS
+    ]
 
 
 def claude_code_theme(palette: Palette) -> dict[str, Any]:
@@ -1479,6 +1538,7 @@ def contrast_failures(palette: Palette) -> list[str]:
         )
         for path in ANSI_TEXT_PATHS
     ]
+    pairs += chromium_contrast_pairs(palette)
     pairs += claude_code_contrast_pairs(palette)
     pairs += port_contrast_pairs(palette)
     pairs += herdr_app_contrast_pairs(palette)
@@ -1667,6 +1727,9 @@ def with_defaults(palette: Palette) -> Palette:
         for token in claude_code
         if token not in CLAUDE_CODE_COLOURS
     ]
+    chromium = palette.get("chromium", False)
+    if not isinstance(chromium, bool):
+        invalid.append(f"chromium = {chromium!r}")
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
     ui = {
@@ -1678,6 +1741,7 @@ def with_defaults(palette: Palette) -> Palette:
         defaults
         | palette
         | {
+            "chromium": chromium,
             "claude_code": claude_code,
             "heading": heading,
             "syntax": syntax,
@@ -1733,6 +1797,9 @@ def write_family(family: Family) -> None:
         name = slug(palette["name"])
         if "zed" in palette["ports"]:
             write(ROOT / "zed" / f"{stem}.LICENSE", palette["ports"]["zed"]["licence"])
+        if palette["chromium"]:
+            manifest = chromium_manifest(palette, family["disclaimer"])
+            write_json(ROOT / "chromium" / name / "manifest.json", manifest)
         write_json(ROOT / "claude-code" / f"{name}.json", claude_code_theme(palette))
         write(ROOT / "ghostty" / palette["name"], ghostty(palette))
         write_json(ROOT / "herdr-app" / f"{name}.json", herdr_app_theme(palette))

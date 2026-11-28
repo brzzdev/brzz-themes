@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Dark",
+  "version": "1.0",
+  "description": "Unofficial: not made or endorsed by GitHub.",
+  "theme": {
+    "colors": {
+      "bookmark_text": [
+        230,
+        237,
+        243
+      ],
+      "frame": [
+        1,
+        4,
+        9
+      ],
+      "frame_inactive": [
+        1,
+        4,
+        9
+      ],
+      "ntp_background": [
+        1,
+        4,
+        9
+      ],
+      "ntp_link": [
+        88,
+        166,
+        255
+      ],
+      "ntp_text": [
+        230,
+        237,
+        243
+      ],
+      "omnibox_background": [
+        1,
+        4,
+        9
+      ],
+      "omnibox_text": [
+        230,
+        237,
+        243
+      ],
+      "tab_background_text": [
+        125,
+        133,
+        144
+      ],
+      "tab_text": [
+        230,
+        237,
+        243
+      ],
+      "toolbar": [
+        22,
+        27,
+        34
+      ],
+      "toolbar_button_icon": [
+        125,
+        133,
+        144
+      ],
+      "toolbar_text": [
+        230,
+        237,
+        243
+      ]
+    }
+  }
+}
