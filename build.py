@@ -1480,8 +1480,8 @@ def contrast_failures(palette: Palette) -> list[str]:
         ratio = contrast(text, ground)
         if ratio >= floor:
             continue
+        still_short.add(label)
         if ratio >= accepted.get(label, floor):
-            still_short.add(label)
             continue
         failures.append(f"{palette['name']}: {label} is {ratio:.3f}:1")
     labels = {label for label, _, _ in pairs}
