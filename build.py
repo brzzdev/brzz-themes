@@ -1483,7 +1483,8 @@ def contrast_failures(palette: Palette) -> list[str]:
         still_short.add(label)
         if ratio >= accepted.get(label, floor):
             continue
-        failures.append(f"{palette['name']}: {label} is {ratio:.3f}:1")
+        shown = math.floor(ratio * 1000) / 1000
+        failures.append(f"{palette['name']}: {label} is {shown:.3f}:1")
     labels = {label for label, _, _ in pairs}
     for label in sorted(accepted.keys() - still_short):
         reason = "no longer falls short" if label in labels else "matches no pair"
@@ -1513,7 +1514,7 @@ def port_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
             texts |= {
                 ", ".join(rule_scopes(rule)): rule["settings"]["foreground"]
                 for rule in theme["tokenColors"]
-                if rule_scopes(rule) and "foreground" in rule["settings"]
+                if rule.get("scope") and "foreground" in rule["settings"]
             }
             texts |= {
                 f"semantic {name}": style
