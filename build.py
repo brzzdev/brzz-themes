@@ -58,7 +58,7 @@ MINIMUM_CONTRAST = 4.5
 SLACK_BADGE_TEXT = "#ffffff"
 # Each text colour reaches the minimum on the ground it's paired with.
 TEXT_PAIRS = [
-    ("ansi.normal.0", "ui.find_active_border"),
+    ("ui.find_active_text", "ui.find_active_border"),
     ("status.hint", "ui.element"),
     ("status.hint", "ui.hover"),
     ("status.predictive", "ui.hover"),
@@ -700,11 +700,18 @@ def zed_family(family: Family) -> dict[str, Any]:
 
 def port_theme(palette: Palette, app: str) -> dict[str, Any]:
     port = palette["ports"][app]
-    theme = recoloured(port["source"], palette, port["recolour"])
+    theme = recoloured(port["source"], palette, port.get("recolour", {}))
     if colors := port.get("colors"):
         theme["colors"] |= {
             key: palette_colour(palette, path) for key, path in colors.items()
         }
+    tokens = port.get("tokens", {})
+    for rule in theme.get("tokenColors", []):
+        scopes = rule["scope"] if isinstance(rule["scope"], list) else [rule["scope"]]
+        if path := next((tokens[s] for s in scopes if s in tokens), None):
+            rule["settings"] = rule["settings"] | {
+                "foreground": palette_colour(palette, path)
+            }
     return theme
 
 
@@ -736,7 +743,7 @@ def ghostty(palette: Palette) -> str:
         f"search-background = {ui['find']}",
         f"search-foreground = {ui['foreground']}",
         f"search-selected-background = {ui['find_active_border']}",
-        f"search-selected-foreground = {ansi['normal'][0]}",
+        f"search-selected-foreground = {ui['find_active_text']}",
         f"split-divider-color = {ui['border']}",
         "",
     ]
@@ -787,10 +794,8 @@ def herdr(palettes: list[Palette]) -> str:
 
 
 def claude_code_theme(palette: Palette) -> dict[str, Any]:
-    colours = {
-        token: palette_colour(palette, path)
-        for token, path in CLAUDE_CODE_COLOURS.items()
-    }
+    paths = CLAUDE_CODE_COLOURS | palette["claude_code"]
+    colours = {token: palette_colour(palette, path) for token, path in paths.items()}
     appearance_tint = palette | {"tint_alpha": TINT_ALPHAS[palette["appearance"]]}
     for token, (status, weight) in CLAUDE_CODE_DIFF_FILLS.items():
         colours[token] = tint(appearance_tint, palette_colour(palette, status), weight)
@@ -1465,12 +1470,20 @@ def contrast_failures(palette: Palette) -> list[str]:
     pairs += claude_code_contrast_pairs(palette)
     pairs += port_contrast_pairs(palette)
     pairs += herdr_app_contrast_pairs(palette)
+    accepted = set(palette["accepted"])
     failures = []
     for label, text, ground in pairs:
         ratio = contrast(text, ground)
-        if ratio >= MINIMUM_CONTRAST:
+        if ratio >= palette["minimum_contrast"]:
+            continue
+        if label in accepted:
+            accepted.remove(label)
             continue
         failures.append(f"{palette['name']}: {label} is {ratio:.2f}:1")
+    failures += [
+        f"{palette['name']}: accepted {label} no longer falls short"
+        for label in sorted(accepted)
+    ]
     return failures
 
 
@@ -1494,7 +1507,7 @@ def port_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
             }
         else:
             texts |= {
-                str(rule["scope"]): rule["settings"]["foreground"]
+                scope_label(rule["scope"]): rule["settings"]["foreground"]
                 for rule in theme["tokenColors"]
                 if "foreground" in rule["settings"]
             }
@@ -1517,6 +1530,10 @@ def port_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
             if key.startswith("terminal.ansi") and "black" not in key.lower()
         ]
     return pairs
+
+
+def scope_label(scope: str | list[str]) -> str:
+    return scope if isinstance(scope, str) else ", ".join(scope)
 
 
 def xml_text(root: ET.Element) -> str:
@@ -1628,14 +1645,29 @@ def with_defaults(palette: Palette) -> Palette:
     ]
     if heading is not None and heading not in syntax:
         invalid.append(f"syntax.heading = {heading!r}")
+    claude_code = palette.get("claude_code", {})
+    invalid += [
+        f"claude_code.{token}"
+        for token in claude_code
+        if token not in CLAUDE_CODE_COLOURS
+    ]
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
-    return palette | {
-        "heading": heading,
-        "syntax": syntax,
-        "syntax_style": styles,
-        "ui": {"line_number": palette["ui"]["quiet"]} | palette["ui"],
-    }
+    return (
+        {"accepted": [], "minimum_contrast": MINIMUM_CONTRAST}
+        | palette
+        | {
+            "claude_code": claude_code,
+            "heading": heading,
+            "syntax": syntax,
+            "syntax_style": styles,
+            "ui": {
+                "find_active_text": palette["ansi"]["normal"][0],
+                "line_number": palette["ui"]["quiet"],
+            }
+            | palette["ui"],
+        }
+    )
 
 
 def with_ports(palette: Palette, folder: Path) -> Palette:
@@ -1661,13 +1693,13 @@ def main() -> None:
         raise SystemExit("\n".join(failures))
     description = package_description(families)
     write_json(ROOT / "vscode" / "package.json", vscode_manifest(palettes, description))
-    port_licences = [
-        p["ports"]["vscode"]["licence"] for p in palettes if "vscode" in p["ports"]
-    ]
-    write(
-        ROOT / "vscode" / "LICENSE",
-        "\n---\n\n".join([(ROOT / "LICENSE").read_text(), *port_licences]),
+    licence = (ROOT / "LICENSE").read_text()
+    port_licences = dict.fromkeys(
+        p["ports"]["vscode"]["licence"]
+        for p in palettes
+        if "vscode" in p["ports"] and p["ports"]["vscode"]["licence"] not in licence
     )
+    write(ROOT / "vscode" / "LICENSE", "\n---\n\n".join([licence, *port_licences]))
     for family in families:
         write_family(family)
 

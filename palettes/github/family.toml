@@ -1,0 +1,4 @@
+name = "GitHub"
+identifier = "github"
+source = "GitHub's VS Code themes"
+disclaimer = "Unofficial: not made or endorsed by GitHub."

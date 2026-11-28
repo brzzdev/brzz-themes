@@ -1,0 +1,118 @@
+name = "GitHub Light"
+appearance = "light"
+# GitHub's colours stay as they are, held only to 3:1, so the build stops where code would become unreadable.
+minimum_contrast = 3
+# VS Code's selection leaves comments at 2.996:1, a rounding hair under the floor.
+accepted = [
+    "status.hint on ui.selection",
+    "status.predictive on ui.selection",
+    "status.unreachable on ui.selection",
+    "syntax.comment on ui.selection",
+    "syntax.comment_emphasized on ui.selection",
+    "vscode comment, punctuation.definition.comment, string.comment on editor.selectionBackground",
+]
+
+[ui]
+accent = "#0969da"
+accent_strong = "#0550ae"
+background = "#ffffff"
+border = "#d0d7de"
+border_strong = "#afb8c1"
+border_variant = "#d8dee4"
+cursor = "#1f2328"
+element = "#eaeef2"
+error_fill = "#cf222e"
+# GitHub's other-match fill as it is, and its active-match `#bf8700` at 39%, the most at which code keeps 3:1, outlined in that colour.
+find = "#fcf0be"
+find_active = "#e6d09b"
+find_active_border = "#bf8700"
+find_border = "#bf870066"
+find_terminal = "#fae17d80"
+find_terminal_active = "#bf870064"
+foreground = "#1f2328"
+# GitHub's strong word highlight, `#afb8c1` at 30%.
+highlight = "#e7eaec"
+# GitHub's current-line fill, `#eaeef2` at 50%.
+hover = "#f4f6f8"
+indent = "#e4e4e5"
+indent_active = "#c9cacc"
+invisible = "#afb8c1"
+line_number = "#8c959f"
+muted = "#656d76"
+# GitHub's subtle canvas, which its sidebar and panels use.
+panel = "#f6f8fa"
+quiet = "#6e7781"
+# VS Code's selection, which GitHub's theme falls back to.
+selection = "#add6ff"
+selection_overlay = "#add6ff"
+accents = ["#0969da", "#1a7f37", "#9a6700", "#cf222e", "#bf3989", "#8250df"]
+
+[status]
+conflict = "#bc4c00"
+created = "#1a7f37"
+deleted = "#cf222e"
+error = "#cf222e"
+hidden = "#6e7781"
+hint = "#6e7781"
+ignored = "#6e7781"
+info = "#0969da"
+modified = "#9a6700"
+predictive = "#6e7781"
+renamed = "#9a6700"
+success = "#1a7f37"
+unreachable = "#6e7781"
+warning = "#9a6700"
+
+# GitHub's bright magenta is 2.81:1 on the memory badge.
+[claude_code]
+remember = "ansi.normal.5"
+
+# black, red, green, yellow, blue, magenta, cyan, white
+[ansi]
+normal = ["#24292f", "#cf222e", "#116329", "#4d2d00", "#0969da", "#8250df", "#1b7c83", "#6e7781"]
+bright = ["#57606a", "#a40e26", "#1a7f37", "#633c01", "#218bff", "#a475f9", "#3192aa", "#8c959f"]
+
+# GitHub's token colours. Library symbols, attributes, and Markdown headings take its blue, and types, namespaces, and type parameters its orange.
+[syntax]
+attribute = "#0550ae"
+comment = "#6e7781"
+comment_emphasized = "#6e7781"
+constant = "#0550ae"
+function = "#8250df"
+function_system = "#0550ae"
+heading = "constant"
+keyword = "#cf222e"
+link = "#0a3069"
+literal = "#0550ae"
+namespace = "#953800"
+number = "#0550ae"
+plain = "#1f2328"
+punctuation = "#1f2328"
+regex = "#0a3069"
+string = "#0a3069"
+tag = "#116329"
+type = "#953800"
+type_parameter = "#953800"
+type_system = "#0550ae"
+variable = "#1f2328"
+
+# VS Code takes GitHub's own Light Default theme, with the selection, find, and terminal colours above.
+[ports.vscode]
+file = "ports/vscode/light-default.json"
+
+[ports.vscode.colors]
+"editor.findMatchBackground" = "ui.find_active"
+"editor.findMatchBorder" = "ui.find_active_border"
+"editor.findMatchHighlightBackground" = "ui.find"
+"editor.findMatchHighlightBorder" = "ui.find_border"
+"editor.selectionBackground" = "ui.selection"
+"terminal.background" = "ui.background"
+"terminal.findMatchBackground" = "ui.find_terminal_active"
+"terminal.findMatchBorder" = "ui.find_active_border"
+"terminal.findMatchHighlightBackground" = "ui.find_terminal"
+"terminal.findMatchHighlightBorder" = "ui.find_border"
+
+# VS Code ignores a token rule's background, so a rule GitHub draws as a chip takes the chip's colour as its text.
+[ports.vscode.tokens]
+"carriage-return" = "ansi.normal.1"
+"markup.ignored" = "syntax.constant"

@@ -1,0 +1,111 @@
+name = "GitHub Dark"
+appearance = "dark"
+# GitHub's colours stay as they are, held only to 3:1, so the build stops where code would become unreadable.
+minimum_contrast = 3
+# The alpha of GitHub's own diff line fills.
+tint_alpha = "26"
+
+[ui]
+accent = "#2f81f7"
+accent_strong = "#58a6ff"
+# GitHub's inset canvas, which its terminal, sidebar, and panels use.
+background = "#010409"
+border = "#30363d"
+border_strong = "#484f58"
+border_variant = "#21262d"
+cursor = "#e6edf3"
+element = "#161b22"
+error_fill = "#da3633"
+# GitHub's find fills `#f2cc60` and `#9e6a03` at the most alpha at which code keeps 3:1, outlined in GitHub's active-match colour.
+find = "#504626"
+find_active = "#5f4105"
+find_active_border = "#9e6a03"
+# GitHub's ANSI black is a grey, unreadable on the active match, so terminals draw that match's text in the background colour.
+find_active_text = "#010409"
+find_border = "#9e6a0366"
+find_terminal = "#f2cc6054"
+find_terminal_active = "#9e6a0399"
+foreground = "#e6edf3"
+# GitHub's word highlight, `#6e7681` at 50%.
+highlight = "#383d45"
+# GitHub's current-line fill, `#6e7681` at 10%.
+hover = "#0c1015"
+indent = "#1d2025"
+indent_active = "#383c41"
+invisible = "#484f58"
+muted = "#7d8590"
+panel = "#010409"
+quiet = "#6e7681"
+# VS Code's `#264f78`, which GitHub's theme falls back to, at 93%, the most at which code keeps 3:1.
+selection = "#234970"
+selection_overlay = "#264f78ec"
+accents = ["#79c0ff", "#56d364", "#e3b341", "#ffa198", "#ff9bce", "#d2a8ff"]
+
+[status]
+conflict = "#db6d28"
+created = "#3fb950"
+deleted = "#f85149"
+error = "#f85149"
+hidden = "#6e7681"
+# Grey text drawn in code takes the comment grey, since `quiet` falls far under 3:1 on the selection.
+hint = "#8b949e"
+ignored = "#6e7681"
+info = "#2f81f7"
+modified = "#d29922"
+predictive = "#8b949e"
+renamed = "#d29922"
+success = "#3fb950"
+unreachable = "#8b949e"
+warning = "#d29922"
+
+# black, red, green, yellow, blue, magenta, cyan, white
+[ansi]
+normal = ["#484f58", "#ff7b72", "#3fb950", "#d29922", "#58a6ff", "#bc8cff", "#39c5cf", "#b1bac4"]
+bright = ["#6e7681", "#ffa198", "#56d364", "#e3b341", "#79c0ff", "#d2a8ff", "#56d4dd", "#ffffff"]
+
+# GitHub's token colours. Library symbols, attributes, and Markdown headings take its blue, and types, namespaces, and type parameters its orange.
+[syntax]
+attribute = "#79c0ff"
+comment = "#8b949e"
+comment_emphasized = "#8b949e"
+constant = "#79c0ff"
+function = "#d2a8ff"
+function_system = "#79c0ff"
+heading = "constant"
+keyword = "#ff7b72"
+link = "#a5d6ff"
+literal = "#79c0ff"
+namespace = "#ffa657"
+number = "#79c0ff"
+plain = "#e6edf3"
+punctuation = "#e6edf3"
+regex = "#a5d6ff"
+string = "#a5d6ff"
+tag = "#7ee787"
+type = "#ffa657"
+type_parameter = "#ffa657"
+type_system = "#79c0ff"
+variable = "#e6edf3"
+
+# VS Code takes GitHub's own Dark Default theme, its editor moved onto this palette's background, with the selection, find, and terminal colours above.
+[ports.vscode]
+file = "ports/vscode/dark-default.json"
+
+[ports.vscode.colors]
+"editor.findMatchBackground" = "ui.find_active"
+"editor.findMatchBorder" = "ui.find_active_border"
+"editor.findMatchHighlightBackground" = "ui.find"
+"editor.findMatchHighlightBorder" = "ui.find_border"
+"editor.selectionBackground" = "ui.selection"
+"terminal.background" = "ui.background"
+"terminal.findMatchBackground" = "ui.find_terminal_active"
+"terminal.findMatchBorder" = "ui.find_active_border"
+"terminal.findMatchHighlightBackground" = "ui.find_terminal"
+"terminal.findMatchHighlightBorder" = "ui.find_border"
+
+[ports.vscode.recolour]
+"#0d1117" = "ui.background"
+
+# VS Code ignores a token rule's background, so a rule GitHub draws as a chip takes the chip's colour as its text.
+[ports.vscode.tokens]
+"markup.ignored" = "syntax.constant"
