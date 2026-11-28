@@ -42,7 +42,7 @@ This is an unofficial project, not made or endorsed by the ayu project, John Sun
 
 Only GitHub Dark has a Chromium theme. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the `chromium/github-dark` folder. Chrome and Helium load it the same way, and each confirms with `Installed theme "GitHub Dark"`.
 
-A Chromium theme colours the tab strip, the toolbar, the address bar, and the New Tab page. The browser works out everything else itself, such as its menus, its settings pages, and the focus ring, and draws the address bar a shade lighter than the toolbar until you click into it. A theme has no light counterpart, so it stays dark whatever the system appearance. Pages follow Chrome's Settings → Appearance → **Mode**, so pick **Dark** there to darken sites and Chrome's own pages too. Helium has no Mode setting, so its pages follow the system appearance.
+A Chromium theme colours the tab strip, the toolbar, the address bar, and the New Tab page. The browser works out everything else itself, such as its menus, its settings pages, and the focus ring, and draws the address bar a shade lighter than the toolbar until you click into it. A theme has no light counterpart, so it stays dark whatever the system appearance, and Incognito windows keep Chromium's own colours. Pages follow Chrome's Settings → Appearance → **Mode**, so pick **Dark** there to darken sites and Chrome's own pages too. Helium has no Mode setting, so its pages follow the system appearance.
 
 ### Claude Code
 

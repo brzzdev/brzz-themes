@@ -13,14 +13,14 @@ The reasons:
 
 ## Chromium
 
-Audited against the colour keys in Chromium's `browser_theme_pack.cc` and its tab strip colour mixer, and measured in Chrome 158 and Helium 0.22.5.1. Only GitHub Dark has a Chromium theme. Chromium fills unset keys from the ones a theme sets, and works out every other colour in its interface from them.
+Audited against the colour keys in Chromium's `browser_theme_pack.cc`, `theme_service.cc`, and its tab strip colour mixer, and measured in Chrome 158 and Helium 0.22.5.1. Only GitHub Dark has a Chromium theme. Chromium fills unset keys from the ones a theme sets, and works out every other colour in its interface from them.
 
 | Reason | Keys |
 | --- | --- |
 | **Derived**: unset, inactive tabs take the frame they sit on, measured at `#010409` | `background_tab`, `background_tab_inactive` |
-| **Derived**: unset, the incognito frame is the frame shifted by Chromium's incognito tint, and its tabs take it | `background_tab_incognito`, `background_tab_incognito_inactive`, `frame_incognito`, `frame_incognito_inactive` |
-| **Derived**: unset, tab text in an inactive window starts from the active window's, blended 75% into the tab, and Chromium raises tab text to its 4.5:1 floor against the tab | `tab_background_text_inactive`, `tab_background_text_incognito`, `tab_background_text_incognito_inactive` |
+| **Derived**: unset, tab text in an inactive window starts from the active window's, blended 75% into the tab, and Chromium raises tab text to its 4.5:1 floor against the tab | `tab_background_text_inactive` |
 | **Derived**: unset, the window controls sit on the frame | `button_background` |
+| **No reader**: Incognito windows drop the theme for Chromium's own dark colours | `background_tab_incognito`, `background_tab_incognito_inactive`, `frame_incognito`, `frame_incognito_inactive`, `tab_background_text_incognito`, `tab_background_text_incognito_inactive` |
 | **Not targeted**: the New Tab page's section border, the only colour it feeds | `ntp_header` |
 | **Fixed**: Chromium derives them from the toolbar, and no theme key reaches them | the address bar's resting fill (`#2b3036`), the focus ring, menus, and settings pages |
 
