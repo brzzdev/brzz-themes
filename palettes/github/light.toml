@@ -1,6 +1,6 @@
 name = "GitHub Light"
 appearance = "light"
-# GitHub's colours stay as they are, held only to 3:1, so the build stops where code would become unreadable.
+# GitHub's colours as they are: see docs/adr/0007-github-keeps-its-colours.md.
 minimum_contrast = 3
 
 # Shortfalls kept as GitHub has them, each with the lowest ratio it may fall to. VS Code's selection leaves comments at 2.996:1, a rounding hair under the floor.

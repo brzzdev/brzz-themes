@@ -609,7 +609,7 @@ def zed_style(palette: Palette) -> dict[str, Any]:
         "ghost_element.disabled": ui["element"],
         "ghost_element.hover": ui["hover"],
         "ghost_element.selected": ui["element"],
-        # The inlay hint pill, opaque like the other editors' so hint text keeps 4.5:1.
+        # The inlay hint pill, opaque like the other editors' so hint text keeps its minimum contrast.
         "hint.background": ui["element"],
         "icon": ui["foreground"],
         "icon.accent": ui["accent"],
