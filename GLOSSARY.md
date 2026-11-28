@@ -34,5 +34,8 @@ A status, accent, or magenta colour composited over the background at its palett
 **Chip**:
 A token rule a source theme draws as text on its own background. VS Code ignores a token rule's background, so a port lists its chips and their text takes the chip's colour.
 
+**Accepted shortfall**:
+A pair under its palette's minimum contrast that the palette keeps on purpose, listed in its `[accepted]` table with the lowest ratio it may fall to.
+
 **Minimum contrast**:
 The ratio every text colour must reach on the grounds it's drawn on, 4.5:1 unless a palette sets less. GitHub's palettes set 3:1, so its colours stay as GitHub has them.

@@ -708,8 +708,7 @@ def port_theme(palette: Palette, app: str) -> dict[str, Any]:
     chips = set(port.get("chips", []))
     for rule in theme.get("tokenColors", []):
         if chips.intersection(rule_scopes(rule)):
-            settings = rule["settings"]
-            rule["settings"] = settings | {"foreground": settings["background"]}
+            rule["settings"]["foreground"] = rule["settings"]["background"]
     return theme
 
 
@@ -1654,19 +1653,20 @@ def with_defaults(palette: Palette) -> Palette:
     ]
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
+    ui = {
+        "find_active_text": palette["ansi"]["normal"][0],
+        "line_number": palette["ui"]["quiet"],
+    } | palette["ui"]
+    defaults = {"accepted": {}, "minimum_contrast": DEFAULT_MINIMUM_CONTRAST}
     return (
-        {"accepted": {}, "minimum_contrast": DEFAULT_MINIMUM_CONTRAST}
+        defaults
         | palette
         | {
             "claude_code": claude_code,
             "heading": heading,
             "syntax": syntax,
             "syntax_style": styles,
-            "ui": {
-                "find_active_text": palette["ansi"]["normal"][0],
-                "line_number": palette["ui"]["quiet"],
-            }
-            | palette["ui"],
+            "ui": ui,
         }
     )
 
