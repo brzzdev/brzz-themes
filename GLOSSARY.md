@@ -1,6 +1,6 @@
 # Brzz Themes
 
-Editor and terminal themes in four families, Geist (Geist Dark and Geist Light), Ayu (Ayu Dark Contrast), Brzz (Brzz Dark), and Islands (Islands Dark and Islands Light), all generated from one palette per theme, except where a theme takes a port.
+Editor and terminal themes in four families, Ayu (Ayu Dark Contrast), Brzz (Brzz Dark), Geist (Geist Dark and Geist Light), and Islands (Islands Dark and Islands Light), all generated from one palette per theme, except where a theme takes a port.
 
 ## Language
 
