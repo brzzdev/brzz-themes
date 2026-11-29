@@ -11,20 +11,6 @@ The reasons:
 - **Not targeted**: it belongs to a feature the themes don't cover.
 - **Fixed**: the app computes it, and no theme key reaches it.
 
-## Chromium
-
-Audited against the colour keys in Chromium's `browser_theme_pack.cc`, `theme_service.cc`, and its tab strip colour mixer, and measured in Chrome 158 and Helium 0.22.5.1. Only GitHub Dark has a Chromium theme. Chromium fills unset keys from the ones a theme sets, and works out every other colour in its interface from them.
-
-| Reason | Keys |
-| --- | --- |
-| **Derived**: unset, inactive tabs take the frame they sit on, measured at `#010409` | `background_tab`, `background_tab_inactive` |
-| **Derived**: unset, tab text in an inactive window starts from the active window's, at 75% over the tab, and Chromium raises tab text to its 4.5:1 floor against the tab | `tab_background_text_inactive` |
-| **Derived**: unset, the window controls sit on the frame | `button_background` |
-| **No reader**: Incognito windows drop the theme for Chromium's own dark colours | `background_tab_incognito`, `background_tab_incognito_inactive`, `frame_incognito`, `frame_incognito_inactive`, `tab_background_text_incognito`, `tab_background_text_incognito_inactive` |
-| **Not targeted**: the New Tab page's section border, the only colour it feeds | `ntp_header` |
-| **Fixed**: Chromium derives it from the toolbar, and no theme key reaches it | the address bar's resting fill (`#2b3036`) |
-| **Fixed**: Chromium's own palette, in the scheme its Settings → Appearance → Mode picks, and no theme key reaches them | the focus ring, menus, and settings pages |
-
 ## Claude Code
 
 Audited against the keys of Claude Code 2.1.332's built-in themes, which add nine undocumented keys to the 63 in its [colour token reference](https://code.claude.com/docs/en/terminal-config#create-a-custom-theme). Each theme starts from the built-in `dark` or `light` preset. Geist sets all 63 documented tokens and five undocumented ones it can read in the binary: `autoAcceptShimmer`, which pairs with `autoAccept`, and the text colours `background` (background agent and task labels), `chromeYellow` (`/chrome`), `professionalBlue` (the data privacy and consumer terms dialogs), and `skill` (skill labels).
