@@ -368,6 +368,28 @@ T3_CODE_TEXT_PAIRS = [
     ("warning", "warningSurface"),
 ]
 T3_CODE_THEME_VERSION = 1
+# The ANSI colours T3 Code's terminal draws in whatever the theme, by appearance, black to bright white; no role reaches them.
+T3_CODE_ANSI = {
+    "dark": [
+        "#000000",
+        "#cd3131",
+        "#0dbc79",
+        "#e5e510",
+        "#2472c8",
+        "#bc3fbc",
+        "#11a8cd",
+        "#e5e5e5",
+        "#666666",
+        "#f14c4c",
+        "#23d18b",
+        "#f5f543",
+        "#3b8eea",
+        "#d670d6",
+        "#29b8db",
+        "#e5e5e5",
+    ],
+}
+T3_CODE_TERMINAL_GROUNDS = ["terminalBackground", "terminalSelection"]
 
 FONT_STYLES = ("bold", "italic")
 # Markdown headings: the role a palette's `syntax.heading` names, or plain bold text.
@@ -940,9 +962,8 @@ def herdr_app_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
 
 
 def t3_code_theme(palette: Palette) -> dict[str, Any]:
-    colours = {
-        role: palette_colour(palette, path) for role, path in T3_CODE_COLOURS.items()
-    }
+    paths = T3_CODE_COLOURS | palette["t3_code"]
+    colours = {role: palette_colour(palette, path) for role, path in paths.items()}
     thumb, thumb_hover = scrollbar_thumbs(palette)
     colours |= {"terminalScrollbar": thumb, "terminalScrollbarHover": thumb_hover}
     return {
@@ -956,12 +977,18 @@ def t3_code_theme(palette: Palette) -> dict[str, Any]:
 
 
 def t3_code_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
-    if not palette["t3_code"]:
+    if palette["t3_code"] is None:
         return []
     colours = t3_code_theme(palette)["colors"]
-    return [
+    pairs = [
         (f"T3 Code's {text} on {ground}", colours[text], colours[ground])
         for text, ground in T3_CODE_TEXT_PAIRS
+    ]
+    _, *ansi = T3_CODE_ANSI[palette["appearance"]]
+    return pairs + [
+        (f"T3 Code's ANSI {colour} on {ground}", colour, colours[ground])
+        for ground in T3_CODE_TERMINAL_GROUNDS
+        for colour in dict.fromkeys(ansi)
     ]
 
 
@@ -1775,9 +1802,10 @@ def with_defaults(palette: Palette) -> Palette:
         for token in claude_code
         if token not in CLAUDE_CODE_COLOURS
     ]
-    t3_code = palette.get("t3_code", False)
-    if not isinstance(t3_code, bool):
-        invalid.append(f"t3_code = {t3_code!r}")
+    t3_code = palette.get("t3_code")
+    invalid += [
+        f"t3_code.{role}" for role in t3_code or {} if role not in T3_CODE_COLOURS
+    ]
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
     ui = {
@@ -1849,7 +1877,7 @@ def write_family(family: Family) -> None:
         write(ROOT / "ghostty" / palette["name"], ghostty(palette))
         write_json(ROOT / "herdr-app" / f"{name}.json", herdr_app_theme(palette))
         write(ROOT / "slack" / f"{palette['name']}.txt", slack(palette))
-        if palette["t3_code"]:
+        if palette["t3_code"] is not None:
             write_json(ROOT / "t3-code" / f"{name}.json", t3_code_theme(palette))
         write_json(ROOT / "vscode" / "themes" / f"{name}.json", vscode_theme(palette))
         write_json(ROOT / "xcode" / f"{name}.json", xcode_recipe(palette))

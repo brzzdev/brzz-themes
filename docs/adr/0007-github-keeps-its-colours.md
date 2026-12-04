@@ -10,6 +10,7 @@ Where a surface falls under 3:1, each was decided on its own:
 | Dark's selection | None set, so VS Code's `#264f78`; comments 2.76:1 | `#264f78` at 93%, `#234970` |
 | Light's selection | VS Code's `#add6ff`; comments 2.996:1 | Kept, as an `accepted` shortfall |
 | Ghostty's selected search match, Dark | ANSI black `#484f58` on `#9e6a03`, 1.78:1 | `find_active_text`, which defaults to ANSI black, set to the background `#010409` (4.42:1) |
+| T3 Code's terminal selection, Dark | T3 Code's own ANSI colours, which no theme role reaches, on the `#234970` selection; red 1.81:1, bright black 1.62:1 | `selection` at 48%, `#11253b`, the most at which every colour but bright black keeps 3:1. Bright black, which T3 Code's terminal uses for dimmed text, falls to 2.705:1, an `accepted` shortfall |
 | Claude Code's "remember" label, Light | Bright magenta `#a475f9` on the info tint, 2.81:1 | A `[claude_code]` override to GitHub's magenta `#8250df` (4.38:1) |
 | `markup.ignored`, `markup.untracked`, and Light's `^M` in VS Code | Text colours meant for a chip, whose `background` VS Code ignores; about 1.1:1 | The port's `chips` list gives each the chip's colour as its text |
 
