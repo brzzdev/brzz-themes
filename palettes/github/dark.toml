@@ -5,6 +5,10 @@ minimum_contrast = 3
 # The alpha of GitHub's own diff line fills.
 tint_alpha = "26"
 
+# T3 Code's bright black, which its terminal keeps for dimmed text, on the T3 Code selection below.
+[accepted]
+"T3 Code's ANSI #666666 on terminalSelection" = 2.705
+
 [ui]
 accent = "#2f81f7"
 accent_strong = "#58a6ff"
@@ -58,6 +62,10 @@ renamed = "#d29922"
 success = "#3fb950"
 unreachable = "#8b949e"
 warning = "#d29922"
+
+# T3 Code's terminal keeps its own ANSI colours, so its selection is `selection` at 48%, the most at which all but bright black keep 3:1.
+[t3_code]
+terminalSelection = "#11253b"
 
 # black, red, green, yellow, blue, magenta, cyan, white
 [ansi]

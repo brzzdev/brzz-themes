@@ -288,6 +288,109 @@ HERDR_APP_TEXT_PAIRS = [
 # Dark takes the unsuffixed table, the one herdr keeps when auto_switch is off.
 HERDR_TABLES = {"dark": "theme.custom", "light": "theme.custom.light"}
 
+# T3 Code colour roles.
+T3_CODE_COLOURS = {
+    "accent": "ui.accent",
+    "accentForeground": "ui.background",
+    "accentSurface": "tint.accent",
+    "accentSurfaceForeground": "ui.foreground",
+    "border": "ui.border",
+    "canvas": "ui.background",
+    "chrome": "ui.background",
+    "codeBackground": "ui.element",
+    "codeForeground": "ui.foreground",
+    "error": "status.error",
+    "errorSurface": "tint.error",
+    "focus": "ui.accent",
+    "iconMuted": "ui.muted",
+    "input": "ui.border",
+    "messageForeground": "ui.foreground",
+    "messageSurface": "ui.element",
+    "muted": "ui.element",
+    "mutedForeground": "ui.muted",
+    "placeholder": "ui.quiet",
+    "searchMatchActiveBackground": "ui.find_active",
+    "searchMatchActiveForeground": "ui.foreground",
+    "searchMatchBackground": "ui.find",
+    "searchMatchForeground": "ui.foreground",
+    "secondary": "ui.element",
+    "secondaryForeground": "ui.foreground",
+    "secondaryLabel": "ui.muted",
+    "sidebar": "ui.background",
+    "sidebarBorder": "ui.border",
+    "sidebarControlSurface": "ui.element",
+    "sidebarForeground": "ui.foreground",
+    "sidebarMutedForeground": "ui.muted",
+    "sidebarRowActive": "ui.border_variant",
+    "sidebarRowHover": "ui.element",
+    "sidebarRowSelected": "ui.border_variant",
+    "surface": "ui.background",
+    "surfaceOverlay": "ui.element",
+    "surfaceRaised": "ui.element",
+    "terminalBackground": "ui.background",
+    "terminalCursor": "ui.cursor",
+    "terminalForeground": "ui.foreground",
+    "terminalSelection": "ui.selection",
+    "text": "ui.foreground",
+    "textMuted": "ui.muted",
+    "toolbar": "ui.background",
+    "toolbarBorder": "ui.border",
+    "toolbarControl": "ui.element",
+    "toolbarControlForeground": "ui.foreground",
+    "toolbarControlHover": "ui.border_variant",
+    "toolbarForeground": "ui.foreground",
+    "update": "status.success",
+    "updateSurface": "tint.success",
+    "warning": "status.warning",
+    "warningSurface": "tint.warning",
+}
+# T3 Code text colours and the grounds T3 Code draws each on, by its role names.
+T3_CODE_TEXT_PAIRS = [
+    ("accentForeground", "accent"),
+    ("accentSurfaceForeground", "accentSurface"),
+    ("codeForeground", "codeBackground"),
+    ("error", "errorSurface"),
+    ("messageForeground", "messageSurface"),
+    ("mutedForeground", "muted"),
+    ("placeholder", "surface"),
+    ("searchMatchActiveForeground", "searchMatchActiveBackground"),
+    ("searchMatchForeground", "searchMatchBackground"),
+    ("secondaryForeground", "secondary"),
+    ("sidebarForeground", "sidebarRowSelected"),
+    ("sidebarMutedForeground", "sidebar"),
+    ("sidebarMutedForeground", "sidebarRowHover"),
+    ("terminalForeground", "terminalSelection"),
+    ("text", "surfaceOverlay"),
+    ("textMuted", "surface"),
+    ("textMuted", "surfaceRaised"),
+    ("toolbarControlForeground", "toolbarControlHover"),
+    ("update", "updateSurface"),
+    ("warning", "warningSurface"),
+]
+T3_CODE_THEME_VERSION = 1
+# The ANSI colours T3 Code's terminal draws in whatever the theme, by appearance, black to bright white; no role reaches them.
+T3_CODE_ANSI = {
+    "dark": [
+        "#000000",
+        "#cd3131",
+        "#0dbc79",
+        "#e5e510",
+        "#2472c8",
+        "#bc3fbc",
+        "#11a8cd",
+        "#e5e5e5",
+        "#666666",
+        "#f14c4c",
+        "#23d18b",
+        "#f5f543",
+        "#3b8eea",
+        "#d670d6",
+        "#29b8db",
+        "#e5e5e5",
+    ],
+}
+T3_CODE_TERMINAL_GROUNDS = ["terminalBackground", "terminalSelection"]
+
 FONT_STYLES = ("bold", "italic")
 # Markdown headings: the role a palette's `syntax.heading` names, or plain bold text.
 HEADING = "heading"
@@ -856,6 +959,37 @@ def herdr_app_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
     blocked = colours["blocked"]
     badge = opaque(blocked + HERDR_APP_BADGE_ALPHA, theme["background"])
     return [*pairs, ("Herdr's blocked on its Needs you badge", blocked, badge)]
+
+
+def t3_code_theme(palette: Palette) -> dict[str, Any]:
+    paths = T3_CODE_COLOURS | palette["t3_code"]
+    colours = {role: palette_colour(palette, path) for role, path in paths.items()}
+    thumb, thumb_hover = scrollbar_thumbs(palette)
+    colours |= {"terminalScrollbar": thumb, "terminalScrollbarHover": thumb_hover}
+    return {
+        "version": T3_CODE_THEME_VERSION,
+        "name": palette["name"],
+        "appearance": palette["appearance"],
+        "canvas": colours["canvas"],
+        "accent": colours["accent"],
+        "colors": dict(sorted(colours.items())),
+    }
+
+
+def t3_code_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
+    if palette["t3_code"] is None:
+        return []
+    colours = t3_code_theme(palette)["colors"]
+    pairs = [
+        (f"T3 Code's {text} on {ground}", colours[text], colours[ground])
+        for text, ground in T3_CODE_TEXT_PAIRS
+    ]
+    _, *ansi = T3_CODE_ANSI[palette["appearance"]]
+    return pairs + [
+        (f"T3 Code's ANSI {colour} on {ground}", colour, colours[ground])
+        for ground in T3_CODE_TERMINAL_GROUNDS
+        for colour in dict.fromkeys(ansi)
+    ]
 
 
 def linear_rgb(hex_colour: str) -> tuple[float, float, float]:
@@ -1482,6 +1616,7 @@ def contrast_failures(palette: Palette) -> list[str]:
     pairs += claude_code_contrast_pairs(palette)
     pairs += port_contrast_pairs(palette)
     pairs += herdr_app_contrast_pairs(palette)
+    pairs += t3_code_contrast_pairs(palette)
     accepted = palette["accepted"]
     floor = palette["minimum_contrast"]
     still_short = set()
@@ -1667,6 +1802,10 @@ def with_defaults(palette: Palette) -> Palette:
         for token in claude_code
         if token not in CLAUDE_CODE_COLOURS
     ]
+    t3_code = palette.get("t3_code")
+    invalid += [
+        f"t3_code.{role}" for role in t3_code or {} if role not in T3_CODE_COLOURS
+    ]
     if invalid:
         raise SystemExit(f"{palette['name']}: invalid {', '.join(invalid)}")
     ui = {
@@ -1682,6 +1821,7 @@ def with_defaults(palette: Palette) -> Palette:
             "heading": heading,
             "syntax": syntax,
             "syntax_style": styles,
+            "t3_code": t3_code,
             "ui": ui,
         }
     )
@@ -1737,6 +1877,8 @@ def write_family(family: Family) -> None:
         write(ROOT / "ghostty" / palette["name"], ghostty(palette))
         write_json(ROOT / "herdr-app" / f"{name}.json", herdr_app_theme(palette))
         write(ROOT / "slack" / f"{palette['name']}.txt", slack(palette))
+        if palette["t3_code"] is not None:
+            write_json(ROOT / "t3-code" / f"{name}.json", t3_code_theme(palette))
         write_json(ROOT / "vscode" / "themes" / f"{name}.json", vscode_theme(palette))
         write_json(ROOT / "xcode" / f"{name}.json", xcode_recipe(palette))
         write(

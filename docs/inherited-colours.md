@@ -73,6 +73,17 @@ Audited against Slack's desktop app in November 2026. A custom theme takes four 
 | **Fixed**: Slack computes them from the system navigation colour and the colour mode, and nudges the sidebar off pure black and white | the message pane, text, and borders |
 | **Not targeted**: blends the background with the selected items colour | Window gradient |
 
+## T3 Code
+
+Audited against the colour roles T3 Code 0.1.13 documents for its themes, and measured from a screenshot of T3 Code with GitHub Dark applied. Only GitHub Dark has a T3 Code theme. T3 Code works out every role a theme leaves out from its `canvas` and `accent`.
+
+| Reason | Keys |
+| --- | --- |
+| **Derived**: unset, T3 Code works out the text it draws on each from the theme's canvas and accent | `errorForeground`, `updateForeground`, `warningForeground` |
+| **Derived**: unset, T3 Code works them out from the theme's canvas and accent | `messageAction`, `messageActionForeground`, `messageActionHover` |
+| **Fixed**: T3 Code draws them partly translucent, measured a shade off their role, such as the sidebar at `#05080b` on `#010409` | the sidebar, cards, and composer |
+| **Fixed**: a T3 Code theme has no role for them | the terminal's ANSI colours |
+
 ## VS Code
 
 Audited against VS Code 1.144.1: every colour registered with `registerColor`, plus the colours the bundled Git extension contributes, 998 keys in all, of which Geist sets 317. VS Code fills unset keys from the defaults for `vs-dark` and `vs`, many of which are expressions over other keys.
