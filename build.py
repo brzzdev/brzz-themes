@@ -285,7 +285,10 @@ HERDR_APP_TEXT_PAIRS = [
     ("working", "chrome"),
 ]
 
-# T3 Code colour roles; T3 Code derives every role left out from `canvas` and `accent`.
+# Dark takes the unsuffixed table, the one herdr keeps when auto_switch is off.
+HERDR_TABLES = {"dark": "theme.custom", "light": "theme.custom.light"}
+
+# T3 Code colour roles.
 T3_CODE_COLOURS = {
     "accent": "ui.accent",
     "accentForeground": "ui.background",
@@ -365,9 +368,6 @@ T3_CODE_TEXT_PAIRS = [
     ("warning", "warningSurface"),
 ]
 T3_CODE_THEME_VERSION = 1
-
-# Dark takes the unsuffixed table, the one herdr keeps when auto_switch is off.
-HERDR_TABLES = {"dark": "theme.custom", "light": "theme.custom.light"}
 
 FONT_STYLES = ("bold", "italic")
 # Markdown headings: the role a palette's `syntax.heading` names, or plain bold text.
@@ -912,32 +912,6 @@ def claude_code_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
     return pairs
 
 
-def t3_code_theme(palette: Palette) -> dict[str, Any]:
-    colours = {
-        role: palette_colour(palette, path) for role, path in T3_CODE_COLOURS.items()
-    }
-    thumb, thumb_hover = scrollbar_thumbs(palette)
-    colours |= {"terminalScrollbar": thumb, "terminalScrollbarHover": thumb_hover}
-    return {
-        "version": T3_CODE_THEME_VERSION,
-        "name": palette["name"],
-        "appearance": palette["appearance"],
-        "canvas": colours["canvas"],
-        "accent": colours["accent"],
-        "colors": dict(sorted(colours.items())),
-    }
-
-
-def t3_code_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
-    if not palette["t3_code"]:
-        return []
-    colours = t3_code_theme(palette)["colors"]
-    return [
-        (f"T3 Code's {text} on {ground}", colours[text], colours[ground])
-        for text, ground in T3_CODE_TEXT_PAIRS
-    ]
-
-
 def herdr_app_theme(palette: Palette) -> dict[str, Any]:
     ui, ansi = palette["ui"], palette["ansi"]
     return {
@@ -963,6 +937,32 @@ def herdr_app_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
     blocked = colours["blocked"]
     badge = opaque(blocked + HERDR_APP_BADGE_ALPHA, theme["background"])
     return [*pairs, ("Herdr's blocked on its Needs you badge", blocked, badge)]
+
+
+def t3_code_theme(palette: Palette) -> dict[str, Any]:
+    colours = {
+        role: palette_colour(palette, path) for role, path in T3_CODE_COLOURS.items()
+    }
+    thumb, thumb_hover = scrollbar_thumbs(palette)
+    colours |= {"terminalScrollbar": thumb, "terminalScrollbarHover": thumb_hover}
+    return {
+        "version": T3_CODE_THEME_VERSION,
+        "name": palette["name"],
+        "appearance": palette["appearance"],
+        "canvas": colours["canvas"],
+        "accent": colours["accent"],
+        "colors": dict(sorted(colours.items())),
+    }
+
+
+def t3_code_contrast_pairs(palette: Palette) -> list[tuple[str, str, str]]:
+    if not palette["t3_code"]:
+        return []
+    colours = t3_code_theme(palette)["colors"]
+    return [
+        (f"T3 Code's {text} on {ground}", colours[text], colours[ground])
+        for text, ground in T3_CODE_TEXT_PAIRS
+    ]
 
 
 def linear_rgb(hex_colour: str) -> tuple[float, float, float]:
