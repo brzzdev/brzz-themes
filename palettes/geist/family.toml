@@ -2,7 +2,3 @@ name = "Geist"
 identifier = "geist-themes"
 source = "Vercel's Geist terminal themes"
 disclaimer = "Unofficial: not made or endorsed by Vercel."
-
-[netnewswire]
-font = '"Geist", -apple-system, system-ui, sans-serif'
-mono = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace'

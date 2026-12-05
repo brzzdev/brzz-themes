@@ -1,9 +1,4 @@
 :root {
-	--font: -apple-system, system-ui, sans-serif;
-	--mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-
-:root {
 	color-scheme: dark;
 	--accent: #2f81f7;
 	--background: #010409;
@@ -35,6 +30,11 @@
 		--quiet: #6e7781;
 		--selection: #add6ff;
 	}
+}
+
+:root {
+	--font: -apple-system, system-ui, sans-serif;
+	--mono: ui-monospace, Menlo, monospace;
 }
 
 body {

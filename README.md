@@ -94,7 +94,7 @@ Then pick a dark theme, such as **ayu dark contrast** or **geist dark**, and a l
 
 ### NetNewsWire
 
-With NetNewsWire running, open `netnewswire/Ayu.nnwtheme`, `netnewswire/Brzz.nnwtheme`, `netnewswire/Geist.nnwtheme`, `netnewswire/GitHub.nnwtheme`, or `netnewswire/Islands.nnwtheme` and accept the install prompt. Opening it while NetNewsWire is closed only launches the app, so open it again. Then pick **Ayu**, **Brzz**, **Geist**, **GitHub**, or **Islands** in NetNewsWire → Settings → General → Article Theme. Ayu's and Brzz's article views stay dark; Geist's, GitHub's, and Islands' follow the system appearance between their dark and light themes. Articles use the system font, SF Pro, with code in JetBrains Mono where it's installed and SF Mono where it isn't; Geist's use Geist and Geist Mono.
+With NetNewsWire running, open `netnewswire/Ayu.nnwtheme`, `netnewswire/Brzz.nnwtheme`, `netnewswire/Geist.nnwtheme`, `netnewswire/GitHub.nnwtheme`, or `netnewswire/Islands.nnwtheme` and accept the install prompt. Opening it while NetNewsWire is closed only launches the app, so open it again. Then pick **Ayu**, **Brzz**, **Geist**, **GitHub**, or **Islands** in NetNewsWire → Settings → General → Article Theme. Ayu's and Brzz's article views stay dark; Geist's, GitHub's, and Islands' follow the system appearance between their dark and light themes. Articles use the system fonts, SF Pro for text and SF Mono for code, on macOS and iOS alike, with nothing to install.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/netnewswire-dark.webp">
@@ -163,7 +163,7 @@ Copy `zed/ayu.json`, `zed/brzz.json`, `zed/geist.json`, `zed/github.json`, and `
 
 ## Changing colours
 
-Every theme, and each palette card under `docs/`, is generated from `palettes/`. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, its disclaimer, and optionally a `[netnewswire]` table naming the `font` and `mono` stacks its article theme uses in place of the system font and JetBrains Mono; every other `.toml` is one theme's palette, and a palette with a `[t3_code]` table, naming any colours its T3 Code theme takes in place of the defaults, gets a T3 Code theme too. Edit a palette, then regenerate:
+Every theme, and each palette card under `docs/`, is generated from `palettes/`. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, and its disclaimer; every other `.toml` is one theme's palette, and a palette with a `[t3_code]` table, naming any colours its T3 Code theme takes in place of the defaults, gets a T3 Code theme too. Edit a palette, then regenerate:
 
 ```sh
 ./build.py
