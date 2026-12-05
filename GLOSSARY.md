@@ -29,13 +29,13 @@ _Avoid_: Indent line
 A kind of source text that the palette gives its own colour, such as a comment, keyword or string.
 
 **Tint**:
-A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every syntax role keeps its palette's minimum contrast on it.
+A status, accent, or magenta colour composited over the background at its palette's tint alpha. A surface that takes that colour's meaning, such as a diff line or a badge, uses it as its fill, so every **syntax role** keeps its palette's **minimum contrast** on it.
 
 **Chip**:
-A token rule a source theme draws as text on its own background, whose text is unreadable without it. VS Code ignores a token rule's background, so a port lists its chips and their text takes the chip's colour.
+A token rule a source theme draws as text on its own background, whose text is unreadable without it. VS Code ignores a token rule's background, so a **port** lists its chips and their text takes the chip's colour.
 
 **Accepted shortfall**:
-A pair under its palette's minimum contrast that the palette keeps on purpose, listed in its `[accepted]` table with the lowest ratio it may fall to.
+A pair under its palette's **minimum contrast** that the palette keeps on purpose, listed in its `[accepted]` table with the lowest ratio it may fall to.
 
 **Minimum contrast**:
 The ratio every text colour must reach on the grounds it's drawn on, 4.5:1 unless a palette sets less. GitHub's palettes set 3:1, so its colours stay as GitHub has them.
