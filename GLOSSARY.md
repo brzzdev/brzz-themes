@@ -1,6 +1,6 @@
 # Brzz Themes
 
-Editor and terminal themes in five families, Ayu (Ayu Dark Contrast), Brzz (Brzz Dark), Geist (Geist Dark and Geist Light), GitHub (GitHub Dark and GitHub Light), and Islands (Islands Dark and Islands Light), all generated from one palette per theme, except where a theme takes a port or, as in Zerosum, is set by hand.
+Editor and terminal themes in five families, Ayu (Ayu Dark Contrast), Brzz (Brzz Dark), Geist (Geist Dark and Geist Light), GitHub (GitHub Dark and GitHub Light), and Islands (Islands Dark and Islands Light), all generated from one palette per theme, except where a theme takes a port, or, as in Zerosum, an app's theme is set by hand.
 
 ## Language
 
