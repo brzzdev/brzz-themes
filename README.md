@@ -1,11 +1,11 @@
 # Brzz Themes
 
-Editor and terminal themes for Claude Code, Ghostty, herdr, the Herdr desktop app, NetNewsWire, Rex, Slack, T3 Code, VS Code, Xcode 27, and Zed, in five families:
+Editor and terminal themes for Claude Code, Ghostty, herdr, the Herdr desktop app, NetNewsWire, Rex, Slack, T3 Code, VS Code, Xcode 27, Zed, and Zerosum, in five families:
 
 - **Ayu**: Ayu Dark Contrast, [ayu](https://github.com/ayu-theme/ayu-colors)'s dark theme on a neutral black with brighter text, for easier focus. Its Zed and VS Code themes are ayu's own for those apps, with the backgrounds, text, and greys swapped, along with any colour that falls short of 4.5:1.
 - **Brzz**: Brzz Dark, the colours of [John Sundell's Xcode theme](https://github.com/JohnSundell/XcodeTheme), each lightened only as far as 4.5:1 needs, with softer fills behind code, for long sessions.
 - **Geist**: Geist Dark and Geist Light, built from the colours of Vercel's [Geist terminal themes](https://vercel.com/geist/terminal).
-- **GitHub**: GitHub Dark and GitHub Light, the colours of GitHub's [VS Code themes](https://github.com/primer/github-vscode-theme) Dark Default and Light Default, kept as GitHub has them rather than moved for contrast, with Dark on GitHub's darker `#010409` throughout. Its VS Code themes are GitHub's own, changing only Dark's editor background, the selection, the find matches, the terminal background, and the few token colours VS Code can't show. GitHub Dark also comes as a theme for T3 Code.
+- **GitHub**: GitHub Dark and GitHub Light, the colours of GitHub's [VS Code themes](https://github.com/primer/github-vscode-theme) Dark Default and Light Default, kept as GitHub has them rather than moved for contrast, with Dark on GitHub's darker `#010409` throughout. Its VS Code themes are GitHub's own, changing only Dark's editor background, the selection, the find matches, the terminal background, and the few token colours VS Code can't show. GitHub Dark also comes as a theme for T3 Code, and the family as a theme for Zerosum.
 - **Islands**: Islands Dark and Islands Light, the colours of JetBrains' [Islands themes](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/islands) and the editor schemes they use, each moved only as far as 4.5:1 needs, with the editor set apart from the window around it.
 
 This is an unofficial project, not made or endorsed by the ayu project, John Sundell, Vercel, GitHub, or JetBrains. Ayu's starting colours belong to ayu's authors, under the MIT licence; Brzz's to John Sundell's Xcode theme, also under the MIT licence; Geist's colours to Vercel's Geist design system; GitHub's to GitHub's VS Code themes, under the MIT licence; and Islands' starting colours to JetBrains' IntelliJ Platform, under the Apache 2.0 licence.
@@ -160,6 +160,16 @@ Copy `zed/ayu.json`, `zed/brzz.json`, `zed/geist.json`, `zed/github.json`, and `
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/zed-dark.webp">
   <img alt="Zed in Geist, editing build.py" src="docs/screenshots/zed-light.webp">
 </picture>
+
+### Zerosum
+
+Only GitHub has a Zerosum theme. Zerosum's custom theme takes an accent for each appearance and a background style, works out every other colour from them, and has no import, so it's set by hand. In Zerosum → Settings → Appearance, open **Color theme**, choose **Create your own**, and set:
+
+- **Accent**: **Custom color**, hex `#0969da`, GitHub Light's accent.
+- **Background**: **Accent**, strength **Subtle**.
+- **Dark mode accent**: **Choose**, then **Custom color**, hex `#2f81f7`, GitHub Dark's accent.
+
+Then click **Save theme**. Zerosum's own colours come close to GitHub's without matching them: in dark mode, a `#0e1217` background, `#181c22` surfaces, and `#2e3238` borders, against GitHub's `#0d1117`, `#161b22`, and `#30363d`, and in light mode, `#f4f6f9`, `#e7eaee`, and `#dbdfe5`, against `#f6f8fa`, `#eaeef2`, and `#d0d7de`. It keeps the canvas off GitHub Dark's darker `#010409`, and lightens the dark accent to `#5d9eff` for links and text. Pick **System** under Color mode to follow the system appearance.
 
 ## Changing colours
 
