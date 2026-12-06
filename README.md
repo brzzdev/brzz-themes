@@ -1,11 +1,11 @@
 # Brzz Themes
 
-Editor and terminal themes for Claude Code, Ghostty, herdr, the Herdr desktop app, NetNewsWire, Rex, Slack, T3 Code, VS Code, Xcode 27, and Zed, in five families:
+Editor and terminal themes for Claude Code, Ghostty, herdr, the Herdr desktop app, NetNewsWire, Rex, Slack, T3 Code, VS Code, Xcode 27, Zed, and Zerosum, in five families:
 
 - **Ayu**: Ayu Dark Contrast, [ayu](https://github.com/ayu-theme/ayu-colors)'s dark theme on a neutral black with brighter text, for easier focus. Its Zed and VS Code themes are ayu's own for those apps, with the backgrounds, text, and greys swapped, along with any colour that falls short of 4.5:1.
 - **Brzz**: Brzz Dark, the colours of [John Sundell's Xcode theme](https://github.com/JohnSundell/XcodeTheme), each lightened only as far as 4.5:1 needs, with softer fills behind code, for long sessions.
 - **Geist**: Geist Dark and Geist Light, built from the colours of Vercel's [Geist terminal themes](https://vercel.com/geist/terminal).
-- **GitHub**: GitHub Dark and GitHub Light, the colours of GitHub's [VS Code themes](https://github.com/primer/github-vscode-theme) Dark Default and Light Default, kept as GitHub has them rather than moved for contrast, with Dark on GitHub's darker `#010409` throughout. Its VS Code themes are GitHub's own, changing only Dark's editor background, the selection, the find matches, the terminal background, and the few token colours VS Code can't show. GitHub Dark also comes as a theme for T3 Code.
+- **GitHub**: GitHub Dark and GitHub Light, the colours of GitHub's [VS Code themes](https://github.com/primer/github-vscode-theme) Dark Default and Light Default, kept as GitHub has them rather than moved for contrast, with Dark on GitHub's darker `#010409` throughout. Its VS Code themes are GitHub's own, changing only Dark's editor background, the selection, the find matches, the terminal background, and the few token colours VS Code can't show. GitHub Dark also comes as a theme for T3 Code, and the family as a Zerosum theme, a shade off these colours.
 - **Islands**: Islands Dark and Islands Light, the colours of JetBrains' [Islands themes](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/islands) and the editor schemes they use, each moved only as far as 4.5:1 needs, with the editor set apart from the window around it.
 
 This is an unofficial project, not made or endorsed by the ayu project, John Sundell, Vercel, GitHub, or JetBrains. Ayu's starting colours belong to ayu's authors, under the MIT licence; Brzz's to John Sundell's Xcode theme, also under the MIT licence; Geist's colours to Vercel's Geist design system; GitHub's to GitHub's VS Code themes, under the MIT licence; and Islands' starting colours to JetBrains' IntelliJ Platform, under the Apache 2.0 licence.
@@ -161,9 +161,19 @@ Copy `zed/ayu.json`, `zed/brzz.json`, `zed/geist.json`, `zed/github.json`, and `
   <img alt="Zed in Geist, editing build.py" src="docs/screenshots/zed-light.webp">
 </picture>
 
+### Zerosum
+
+Only GitHub has a Zerosum theme. Zerosum has no theme import, so it's set by hand. In Zerosum → Settings → Appearance, open **Color theme**, choose **Create your own**, and set:
+
+- **Accent**, which reads **Light mode accent** once **Dark mode accent** is on **Choose**: **Custom color**, **Hex** `#0969da`, GitHub Light's accent.
+- **Background**: **Accent**, with **Strength** at **Subtle**.
+- **Dark mode accent**: **Choose**, then **Custom color**, **Hex** `#2f81f7`, GitHub Dark's accent.
+
+Then click **Save theme**. Zerosum works out the rest itself, a shade off GitHub's colours: dark mode sits on `#0e1217` rather than GitHub Dark's `#010409` and lightens the accent to `#5d9eff`, and light mode greys GitHub Light's white page and darkens the accent to `#0060cd`. Color mode is set on each device, so pick **System** there to follow the system appearance.
+
 ## Changing colours
 
-Every theme, and each palette card under `docs/`, is generated from `palettes/`. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, and its disclaimer; every other `.toml` is one theme's palette, and a palette with a `[t3_code]` table, naming any colours its T3 Code theme takes in place of the defaults, gets a T3 Code theme too. Edit a palette, then regenerate:
+Every theme, and each palette card under `docs/`, is generated from `palettes/`, apart from the Zerosum theme, which is set by hand. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, and its disclaimer; every other `.toml` is one theme's palette, and a palette with a `[t3_code]` table, naming any colours its T3 Code theme takes in place of the defaults, gets a T3 Code theme too. Edit a palette, then regenerate:
 
 ```sh
 ./build.py
