@@ -165,11 +165,11 @@ Copy `zed/ayu.json`, `zed/brzz.json`, `zed/geist.json`, `zed/github.json`, and `
 
 Only GitHub has a Zerosum theme. Zerosum has no theme import, so it's set by hand. In Zerosum → Settings → Appearance, open **Color theme**, choose **Create your own**, and set:
 
-- **Accent**, which reads **Light mode accent** once a dark one is chosen: **Custom color**, **Hex** `#0969da`, GitHub Light's accent.
+- **Accent**, which reads **Light mode accent** once **Dark mode accent** is on **Choose**: **Custom color**, **Hex** `#0969da`, GitHub Light's accent.
 - **Background**: **Accent**, with **Strength** at **Subtle**.
 - **Dark mode accent**: **Choose**, then **Custom color**, **Hex** `#2f81f7`, GitHub Dark's accent.
 
-Then click **Save theme**. Zerosum works out the rest itself, a shade off GitHub's colours: dark mode sits on `#0e1217` rather than GitHub Dark's `#010409` and lightens the accent to `#5d9eff`, and light mode greys GitHub Light's white page. Color mode is set on each device, so pick **System** there to follow the system appearance.
+Then click **Save theme**. Zerosum works out the rest itself, a shade off GitHub's colours: dark mode sits on `#0e1217` rather than GitHub Dark's `#010409` and lightens the accent to `#5d9eff`, and light mode greys GitHub Light's white page and darkens the accent to `#0060cd`. Color mode is set on each device, so pick **System** there to follow the system appearance.
 
 ## Changing colours
 
