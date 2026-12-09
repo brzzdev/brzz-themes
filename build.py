@@ -444,6 +444,17 @@ ZED_SYNTAX = {
     "variant": ("syntax.constant", None),
 }
 
+# Each article theme's suffix on its family's name, and the text and code stacks it uses.
+NETNEWSWIRE_FONTS = {
+    "": {
+        "font": "-apple-system, system-ui, sans-serif",
+        "mono": "ui-monospace, Menlo, monospace",
+    },
+    "ML": {
+        "font": '"MonoLisaText", -apple-system, system-ui, sans-serif',
+        "mono": '"MonoLisaCode", ui-monospace, Menlo, monospace',
+    },
+}
 NETNEWSWIRE_VARIABLES = {
     "accent": "ui.accent",
     "background": "ui.background",
@@ -1065,7 +1076,12 @@ def netnewswire_variables(palette: Palette) -> str:
     return f":root {{\n{body}}}\n"
 
 
-def netnewswire_stylesheet(family: Family) -> str:
+def netnewswire_name(name: str, suffix: str) -> str:
+    return f"{name} {suffix}" if suffix else name
+
+
+def netnewswire_stylesheet(family: Family, fonts: dict[str, str]) -> str:
+    declarations = "".join(f"\t--{name}: {stack};\n" for name, stack in fonts.items())
     default, *others = sorted(
         family["palettes"], key=lambda p: p["appearance"] != "dark"
     )
@@ -1077,15 +1093,16 @@ def netnewswire_stylesheet(family: Family) -> str:
         for p in others
     ]
     rules = (ROOT / "templates" / "netnewswire.css").read_text()
-    return "\n".join([*blocks, rules])
+    return "\n".join([*blocks, f":root {{\n{declarations}}}\n", rules])
 
 
-def netnewswire_info(family: Family) -> str:
+def netnewswire_info(family: Family, suffix: str) -> str:
+    identifier = slug(netnewswire_name(family["identifier"], suffix))
     info = {
         "CreatorHomePage": REPOSITORY_URL,
         "CreatorName": AUTHOR,
-        "Name": family["name"],
-        "ThemeIdentifier": f"{IDENTIFIER_PREFIX}.{family['identifier']}.netnewswire",
+        "Name": netnewswire_name(family["name"], suffix),
+        "ThemeIdentifier": f"{IDENTIFIER_PREFIX}.{identifier}.netnewswire",
         "Version": 1,
     }
     return plistlib.dumps(info).decode()
@@ -1852,9 +1869,11 @@ def write_family(family: Family) -> None:
     palettes = family["palettes"]
     stem = slug(family["name"])
     write(ROOT / "herdr" / f"{stem}.toml", herdr(palettes))
-    bundle = ROOT / "netnewswire" / f"{family['name']}.nnwtheme"
-    write(bundle / "Info.plist", netnewswire_info(family))
-    write(bundle / "stylesheet.css", netnewswire_stylesheet(family))
+    for suffix, fonts in NETNEWSWIRE_FONTS.items():
+        name = netnewswire_name(family["name"], suffix)
+        bundle = ROOT / "netnewswire" / f"{name}.nnwtheme"
+        write(bundle / "Info.plist", netnewswire_info(family, suffix))
+        write(bundle / "stylesheet.css", netnewswire_stylesheet(family, fonts))
     write_json(ROOT / "zed" / f"{stem}.json", zed_family(family))
     for palette in palettes:
         name = slug(palette["name"])
