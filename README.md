@@ -173,7 +173,7 @@ Then click **Save theme**. Zerosum works out the rest itself, a shade off GitHub
 
 ## Changing colours
 
-Every theme, and each palette card under `docs/`, is generated from `palettes/`, apart from the Zerosum theme, which is set by hand. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifier derives from, its source credit, and its disclaimer; every other `.toml` is one theme's palette, and a palette with a `[t3_code]` table, naming any colours its T3 Code theme takes in place of the defaults, gets a T3 Code theme too. Edit a palette, then regenerate:
+Every theme, and each palette card under `docs/`, is generated from `palettes/`, apart from the Zerosum theme, which is set by hand. Each family of themes has its own folder there: `family.toml` holds the family's name, the name its NetNewsWire theme identifiers derive from, its source credit, and its disclaimer; every other `.toml` is one theme's palette, and a palette with a `[t3_code]` table, naming any colours its T3 Code theme takes in place of the defaults, gets a T3 Code theme too. Edit a palette, then regenerate:
 
 ```sh
 ./build.py
