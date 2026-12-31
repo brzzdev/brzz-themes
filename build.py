@@ -65,6 +65,7 @@ TEXT_PAIRS = [
     ("ui.accent", "ui.panel"),
     ("ui.find_active_text", "ui.find_active_border"),
     ("ui.foreground", "tint.accent"),
+    # On the background alone: VS Code's peek and diff gutters fall below the minimum for Islands, rather than move JetBrains' colours further.
     ("ui.line_number", "ui.background"),
     ("ui.quiet", "ui.background"),
     ("ui.quiet", "ui.element"),
