@@ -2,6 +2,10 @@
 
 ## Agent skills
 
+### Gotchas
+
+Before measuring a theme's colours in Zed, read `docs/agents/gotchas.md`.
+
 ### Issue tracker
 
 Issues live in GitHub Issues for `brzzdev/brzz-themes`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
