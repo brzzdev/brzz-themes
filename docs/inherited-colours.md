@@ -271,7 +271,7 @@ Audited against Xcode 27.2. A recipe accepts 41 override tokens, and Geist sets 
 | **Fixed**: below 4.5:1, at 2.73:1 in Geist Dark, 2.07:1 in Geist Light, and 3.29:1 in Ayu Dark Contrast | line numbers (`sourceTextSidebarNumbersColor`) |
 | **Fixed**: behind syntax text, which in Geist Light falls below 4.5:1 for comments (4.18:1) and types (4.44:1) | inactive selection and symbol highlight (`sourceTextInactiveSelectionColor`) |
 | **Fixed**: they measure as `ui.background` and `ui.foreground` | caret-row line number, gutter (`sourceTextSidebarBackgroundColor`) |
-| **Fixed**: not yet measured, and whether `palette.secondaryIntensity` moves them is untested | accent, dividers, gutter edge, inline code in Markdown, quaternary and quinary fills |
+| **Fixed** as far as we know: not yet measured, and `palette.secondaryIntensity` may move them (untested) | accent, dividers, gutter edge, inline code in Markdown, quaternary and quinary fills |
 
 ## Zed
 
